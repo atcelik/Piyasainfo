@@ -1,0 +1,24 @@
+{
+  "sample": true,
+  "note": "Örnek veridir. Yayın öncesinde resmi kurumların takvimleriyle güncelleyin. actual/forecast/previous alanları metin olarak girilir.",
+  "events": [
+    { "date": "2026-12-03", "time": "10:00", "country": "TR", "title": "TÜFE (Aylık / Yıllık)", "importance": 3, "previous": "", "forecast": "", "actual": "" },
+    { "date": "2026-12-03", "time": "10:00", "country": "TR", "title": "Yİ-ÜFE (Yıllık)", "importance": 2, "previous": "", "forecast": "", "actual": "" },
+    { "date": "2026-12-03", "time": "12:00", "country": "EU", "title": "Euro Bölgesi Hizmet PMI", "importance": 2, "previous": "", "forecast": "", "actual": "" },
+    { "date": "2026-12-03", "time": "18:00", "country": "US", "title": "ISM Hizmet PMI", "importance": 2, "previous": "", "forecast": "", "actual": "" },
+    { "date": "2026-12-04", "time": "16:30", "country": "US", "title": "Tarım Dışı İstihdam", "importance": 3, "previous": "", "forecast": "", "actual": "" },
+    { "date": "2026-12-04", "time": "16:30", "country": "US", "title": "İşsizlik Oranı", "importance": 3, "previous": "", "forecast": "", "actual": "" },
+    { "date": "2026-12-07", "time": "10:00", "country": "TR", "title": "Sanayi Üretimi (Yıllık)", "importance": 2, "previous": "", "forecast": "", "actual": "" },
+    { "date": "2026-12-08", "time": "13:00", "country": "DE", "title": "ZEW Ekonomik Güven Endeksi", "importance": 2, "previous": "", "forecast": "", "actual": "" },
+    { "date": "2026-12-10", "time": "16:30", "country": "US", "title": "TÜFE (Yıllık)", "importance": 3, "previous": "", "forecast": "", "actual": "" },
+    { "date": "2026-12-10", "time": "10:00", "country": "TR", "title": "Cari İşlemler Dengesi", "importance": 2, "previous": "", "forecast": "", "actual": "" },
+    { "date": "2026-12-11", "time": "16:30", "country": "US", "title": "ÜFE (Aylık)", "importance": 2, "previous": "", "forecast": "", "actual": "" },
+    { "date": "2026-12-11", "time": "10:00", "country": "TR", "title": "İşsizlik Oranı", "importance": 2, "previous": "", "forecast": "", "actual": "" },
+    { "date": "2026-12-14", "time": "10:00", "country": "TR", "title": "Merkezi Yönetim Bütçe Dengesi", "importance": 1, "previous": "", "forecast": "", "actual": "" },
+    { "date": "2026-12-15", "time": "16:30", "country": "US", "title": "Perakende Satışlar (Aylık)", "importance": 2, "previous": "", "forecast": "", "actual": "" },
+    { "date": "2026-12-17", "time": "10:00", "country": "TR", "title": "Konut Satışları", "importance": 1, "previous": "", "forecast": "", "actual": "" },
+    { "date": "2026-12-18", "time": "14:00", "country": "TR", "title": "TCMB Faiz Kararı (örnek)", "importance": 3, "previous": "", "forecast": "", "actual": "" },
+    { "date": "2026-12-21", "time": "10:00", "country": "TR", "title": "Tüketici Güven Endeksi", "importance": 1, "previous": "", "forecast": "", "actual": "" },
+    { "date": "2026-12-23", "time": "16:30", "country": "US", "title": "GSYH (Çeyreklik, Nihai)", "importance": 2, "previous": "", "forecast": "", "actual": "" }
+  ]
+}

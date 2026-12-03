@@ -1,0 +1,52 @@
+import type { MetadataRoute } from "next";
+import { SITE } from "@/lib/site";
+import { ALL_INSTRUMENTS } from "@/lib/market/instruments";
+import { COLLECTIONS, getPosts, type CollectionKey } from "@/lib/content";
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  const now = new Date();
+  const staticPaths = [
+    ["", 1, "hourly"],
+    ["/piyasalar", 0.9, "hourly"],
+    ["/piyasalar/borsa", 0.9, "hourly"],
+    ["/piyasalar/doviz", 0.9, "hourly"],
+    ["/piyasalar/altin", 0.9, "hourly"],
+    ["/piyasalar/kripto", 0.9, "hourly"],
+    ["/piyasalar/endeksler", 0.8, "hourly"],
+    ["/piyasalar/emtia", 0.8, "hourly"],
+    ["/haberler", 0.8, "hourly"],
+    ["/bulten", 0.7, "daily"],
+    ["/analiz", 0.7, "daily"],
+    ["/blog", 0.7, "weekly"],
+    ["/ekonomik-takvim", 0.7, "daily"],
+    ["/araclar", 0.7, "monthly"],
+    ["/araclar/kredi-hesaplama", 0.7, "monthly"],
+    ["/araclar/mevduat-hesaplama", 0.6, "monthly"],
+    ["/araclar/doviz-cevirici", 0.7, "daily"],
+    ["/araclar/altin-cevirici", 0.7, "daily"],
+    ["/araclar/kripto-cevirici", 0.6, "daily"],
+    ["/araclar/capraz-kur", 0.6, "daily"],
+    ["/hakkimizda", 0.3, "yearly"],
+    ["/iletisim", 0.3, "yearly"],
+    ["/yasal-uyari", 0.2, "yearly"],
+    ["/gizlilik", 0.2, "yearly"],
+  ] as const;
+
+  const entries: MetadataRoute.Sitemap = staticPaths.map(([p, priority, changeFrequency]) => ({
+    url: `${SITE.url}${p}`,
+    lastModified: now,
+    changeFrequency,
+    priority,
+  }));
+
+  for (const i of ALL_INSTRUMENTS) {
+    if (i.href) entries.push({ url: `${SITE.url}${i.href}`, lastModified: now, changeFrequency: "hourly", priority: 0.6 });
+  }
+
+  for (const key of Object.keys(COLLECTIONS) as CollectionKey[]) {
+    for (const p of getPosts(key)) {
+      entries.push({ url: `${SITE.url}${p.url}`, lastModified: new Date(p.updated ?? p.date), changeFrequency: "weekly", priority: 0.6 });
+    }
+  }
+  return entries;
+}

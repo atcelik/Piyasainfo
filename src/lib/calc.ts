@@ -1,0 +1,122 @@
+// Finansal hesaplama fonksiyonları (bağımlılıksız, tests/calc.test.ts ile test edilir)
+
+export type LoanInput = {
+  principal: number;
+  /** Aylık faiz oranı, yüzde (ör. 3.25) */
+  monthlyRatePct: number;
+  months: number;
+  /** KKDF oranı, yüzde (ör. 15) */
+  kkdfPct?: number;
+  /** BSMV oranı, yüzde (ör. 15) */
+  bsmvPct?: number;
+};
+
+export type LoanRow = {
+  month: number;
+  installment: number;
+  principal: number;
+  interest: number;
+  kkdf: number;
+  bsmv: number;
+  balance: number;
+};
+
+export type LoanResult = {
+  installment: number;
+  totalPayment: number;
+  totalInterest: number;
+  totalKkdf: number;
+  totalBsmv: number;
+  effectiveMonthlyPct: number;
+  /** Vergiler dahil yıllık bileşik maliyet, yüzde */
+  annualCostPct: number;
+  schedule: LoanRow[];
+};
+
+export function loanSchedule({ principal, monthlyRatePct, months, kkdfPct = 0, bsmvPct = 0 }: LoanInput): LoanResult | null {
+  if (!(principal > 0) || !(months >= 1) || !(monthlyRatePct >= 0)) return null;
+  const n = Math.round(months);
+  const i = monthlyRatePct / 100;
+  const k = kkdfPct / 100;
+  const b = bsmvPct / 100;
+  const r = i * (1 + k + b);
+  const installment = r === 0 ? principal / n : (principal * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+
+  const schedule: LoanRow[] = [];
+  let balance = principal;
+  let totalInterest = 0;
+  let totalKkdf = 0;
+  let totalBsmv = 0;
+  for (let m = 1; m <= n; m++) {
+    const interest = balance * i;
+    const kkdf = interest * k;
+    const bsmv = interest * b;
+    let princ = installment - interest - kkdf - bsmv;
+    if (m === n) princ = balance; // yuvarlama farkını son taksitte kapat
+    balance = Math.max(0, balance - princ);
+    totalInterest += interest;
+    totalKkdf += kkdf;
+    totalBsmv += bsmv;
+    schedule.push({ month: m, installment: m === n ? princ + interest + kkdf + bsmv : installment, principal: princ, interest, kkdf, bsmv, balance });
+  }
+  const totalPayment = schedule.reduce((s, r2) => s + r2.installment, 0);
+  return {
+    installment,
+    totalPayment,
+    totalInterest,
+    totalKkdf,
+    totalBsmv,
+    effectiveMonthlyPct: r * 100,
+    annualCostPct: (Math.pow(1 + r, 12) - 1) * 100,
+    schedule,
+  };
+}
+
+/** Bütçeye göre çekilebilecek en yüksek kredi tutarı (taksitten anaparaya) */
+export function maxPrincipal(installment: number, monthlyRatePct: number, months: number, kkdfPct = 0, bsmvPct = 0): number {
+  const r = (monthlyRatePct / 100) * (1 + (kkdfPct + bsmvPct) / 100);
+  if (r === 0) return installment * months;
+  return (installment * (Math.pow(1 + r, months) - 1)) / (r * Math.pow(1 + r, months));
+}
+
+export type DepositInput = {
+  principal: number;
+  /** Yıllık brüt faiz, yüzde */
+  annualRatePct: number;
+  days: number;
+  /** Stopaj oranı, yüzde */
+  withholdingPct?: number;
+};
+
+export type DepositResult = {
+  grossInterest: number;
+  withholding: number;
+  netInterest: number;
+  endBalance: number;
+  netAnnualPct: number;
+};
+
+export function depositReturn({ principal, annualRatePct, days, withholdingPct = 0 }: DepositInput): DepositResult | null {
+  if (!(principal > 0) || !(days > 0) || !(annualRatePct >= 0)) return null;
+  const grossInterest = (principal * (annualRatePct / 100) * days) / 365;
+  const withholding = grossInterest * (withholdingPct / 100);
+  const netInterest = grossInterest - withholding;
+  return {
+    grossInterest,
+    withholding,
+    netInterest,
+    endBalance: principal + netInterest,
+    netAnnualPct: annualRatePct * (1 - withholdingPct / 100),
+  };
+}
+
+/** Reel getiri (Fisher): (1+nominal)/(1+enflasyon)-1, yüzde */
+export function realReturnPct(nominalPct: number, inflationPct: number): number {
+  return ((1 + nominalPct / 100) / (1 + inflationPct / 100) - 1) * 100;
+}
+
+/** TL karşılıkları bilinen iki birim arasında dönüşüm */
+export function convert(amount: number, fromTry: number, toTry: number): number | null {
+  if (!Number.isFinite(amount) || !(fromTry > 0) || !(toTry > 0)) return null;
+  return (amount * fromTry) / toTry;
+}
