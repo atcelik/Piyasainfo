@@ -4,69 +4,264 @@
   "kira": {
     "baslik": "Kira artış üst sınırı",
     "aciklama": "Konut ve çatılı işyeri kiralarında yenileme döneminde uygulanabilecek en yüksek artış: TÜİK'in açıkladığı TÜFE'nin on iki aylık ortalamalara göre değişim oranı.",
-    "kaynak": { "ad": "TÜİK", "url": "https://data.tuik.gov.tr" },
+    "kaynak": {
+      "ad": "TÜİK",
+      "url": "https://data.tuik.gov.tr"
+    },
     "aylar": [
-      { "ay": "2026-12", "oran": null, "not": "3 Aralık 2026'da açıklanan kasım verisiyle belirlendi; değer girilmeli" },
-      { "ay": "2026-11", "oran": 31.23 },
-      { "ay": "2026-08", "oran": 31.90 },
-      { "ay": "2026-07", "oran": 32.03 },
-      { "ay": "2026-06", "oran": 32.24 },
-      { "ay": "2026-05", "oran": 32.61 },
-      { "ay": "2026-01", "oran": 34.88 },
-      { "ay": "2025-12", "oran": 35.91 }
+      {
+        "ay": "2026-12",
+        "oran": null,
+        "not": "3 Aralık 2026'da açıklanan kasım verisiyle belirlendi; değer girilmeli"
+      },
+      {
+        "ay": "2026-11",
+        "oran": 31.23
+      },
+      {
+        "ay": "2026-08",
+        "oran": 31.9
+      },
+      {
+        "ay": "2026-07",
+        "oran": 32.03
+      },
+      {
+        "ay": "2026-06",
+        "oran": 32.24
+      },
+      {
+        "ay": "2026-05",
+        "oran": 32.61
+      },
+      {
+        "ay": "2026-01",
+        "oran": 34.88
+      },
+      {
+        "ay": "2025-12",
+        "oran": 35.91
+      }
     ]
   },
   "kartAsgariOdeme": {
     "baslik": "Kredi kartı asgari ödeme oranı",
     "dayanak": "BDDK, 19.11.2026 tarihli ve 11605 sayılı Kurul Kararı",
-    "kaynak": { "ad": "BDDK", "url": "https://www.bddk.org.tr" },
+    "kaynak": {
+      "ad": "BDDK",
+      "url": "https://www.bddk.org.tr"
+    },
     "gecerlilik": "2026-11-20",
     "kademeler": [
-      { "limitEnFazla": 100000, "oran": 20 },
-      { "limitEnFazla": 200000, "oran": 30 },
-      { "limitEnFazla": null, "oran": 40 }
+      {
+        "limitEnFazla": 100000,
+        "oran": 20
+      },
+      {
+        "limitEnFazla": 200000,
+        "oran": 30
+      },
+      {
+        "limitEnFazla": null,
+        "oran": 40
+      }
     ]
   },
   "kartFaiz": {
     "baslik": "Kredi kartı azami faiz oranları (TL, aylık)",
     "dayanak": "TCMB, Kredi Kartı İşlemlerinde Uygulanacak Azami Faiz Oranları Hakkında Tebliğ (2020/16)",
-    "kaynak": { "ad": "TCMB", "url": "https://tcmb.gov.tr/wps/wcm/connect/TR/TCMB+TR/Main+Menu/Istatistikler/Bankacilik+Verileri/Kredi_Karti_Islemlerinde_Uygulanacak_Azami_Faiz_Oranlari" },
+    "kaynak": {
+      "ad": "TCMB",
+      "url": "https://tcmb.gov.tr/wps/wcm/connect/TR/TCMB+TR/Main+Menu/Istatistikler/Bankacilik+Verileri/Kredi_Karti_Islemlerinde_Uygulanacak_Azami_Faiz_Oranlari"
+    },
     "gecerlilik": "2026-12-01",
     "referans": 2.94,
     "oncekiReferans": 3.11,
     "kademeler": [
-      { "borcEnFazla": 30000, "akdi": 3.08, "gecikme": 3.38, "oncekiAkdi": 3.25 },
-      { "borcEnFazla": 180000, "akdi": 3.58, "gecikme": 3.88, "oncekiAkdi": 3.75 },
-      { "borcEnFazla": null, "akdi": 4.08, "gecikme": 4.38, "oncekiAkdi": 4.25 }
+      {
+        "borcEnFazla": 30000,
+        "akdi": 3.08,
+        "gecikme": 3.38,
+        "oncekiAkdi": 3.25
+      },
+      {
+        "borcEnFazla": 180000,
+        "akdi": 3.58,
+        "gecikme": 3.88,
+        "oncekiAkdi": 3.75
+      },
+      {
+        "borcEnFazla": null,
+        "akdi": 4.08,
+        "gecikme": 4.38,
+        "oncekiAkdi": 4.25
+      }
     ],
     "nakitAvansAkdi": 4.08
   },
   "mevduatStopaji": {
     "baslik": "TL vadeli mevduat stopaj oranları",
     "dayanak": "GVK geçici 67. madde uyarınca Cumhurbaşkanı Kararı (9.7.2025 itibarıyla açılan veya yenilenen hesaplar)",
-    "kaynak": { "ad": "Resmî Gazete", "url": "https://www.resmigazete.gov.tr" },
+    "kaynak": {
+      "ad": "Resmî Gazete",
+      "url": "https://www.resmigazete.gov.tr"
+    },
     "gecerlilik": "2025-07-09",
     "kademeler": [
-      { "vadeGunEnFazla": 182, "oran": 17.5, "etiket": "6 aya kadar" },
-      { "vadeGunEnFazla": 365, "oran": 15, "etiket": "1 yıla kadar" },
-      { "vadeGunEnFazla": null, "oran": 10, "etiket": "1 yıldan uzun" }
+      {
+        "vadeGunEnFazla": 182,
+        "oran": 17.5,
+        "etiket": "6 aya kadar"
+      },
+      {
+        "vadeGunEnFazla": 365,
+        "oran": 15,
+        "etiket": "1 yıla kadar"
+      },
+      {
+        "vadeGunEnFazla": null,
+        "oran": 10,
+        "etiket": "1 yıldan uzun"
+      }
     ]
   },
   "krediVergi": {
     "baslik": "Tüketici kredilerinde KKDF ve BSMV",
     "aciklama": "Oranlar faiz tutarı üzerinden uygulanır. Konut kredilerinde KKDF ve BSMV alınmaz.",
-    "kaynak": { "ad": "Hazine ve Maliye Bakanlığı", "url": "https://www.hmb.gov.tr" },
+    "kaynak": {
+      "ad": "Hazine ve Maliye Bakanlığı",
+      "url": "https://www.hmb.gov.tr"
+    },
     "turler": {
-      "ihtiyac": { "kkdf": 15, "bsmv": 15 },
-      "tasit": { "kkdf": 15, "bsmv": 15 },
-      "konut": { "kkdf": 0, "bsmv": 0 }
+      "ihtiyac": {
+        "kkdf": 15,
+        "bsmv": 15
+      },
+      "tasit": {
+        "kkdf": 15,
+        "bsmv": 15
+      },
+      "konut": {
+        "kkdf": 0,
+        "bsmv": 0
+      }
     }
   },
   "asgariUcret": {
     "baslik": "Asgari ücret (2026)",
-    "kaynak": { "ad": "Çalışma ve Sosyal Güvenlik Bakanlığı", "url": "https://www.csgb.gov.tr" },
+    "kaynak": {
+      "ad": "Çalışma ve Sosyal Güvenlik Bakanlığı",
+      "url": "https://www.csgb.gov.tr"
+    },
     "gecerlilik": "2026-01-01",
     "net": 28075.5,
     "brut": 33030
+  },
+  "gelirVergisi": {
+    "baslik": "Ücret gelirleri gelir vergisi tarifesi (2026)",
+    "dayanak": "Gelir Vergisi Genel Tebliği (Seri No: 332), 31.12.2025 tarihli Resmî Gazete (5. mükerrer)",
+    "kaynak": {
+      "ad": "Gelir İdaresi Başkanlığı",
+      "url": "https://www.gib.gov.tr"
+    },
+    "gecerlilik": "2026-01-01",
+    "aciklama": "Dilimler yıl içindeki kümülatif vergi matrahına uygulanır.",
+    "dilimler": [
+      {
+        "ustSinir": 190000,
+        "oran": 15
+      },
+      {
+        "ustSinir": 400000,
+        "oran": 20
+      },
+      {
+        "ustSinir": 1500000,
+        "oran": 27
+      },
+      {
+        "ustSinir": 5300000,
+        "oran": 35
+      },
+      {
+        "ustSinir": null,
+        "oran": 40
+      }
+    ]
+  },
+  "sgk": {
+    "baslik": "SGK prim oranları ve prime esas kazanç sınırları (2026)",
+    "dayanak": "5510 sayılı Kanun md. 81-82, 7566 sayılı Kanun md. 24; SGK Genelgesi 2026/2",
+    "kaynak": {
+      "ad": "SGK",
+      "url": "https://www.sgk.gov.tr"
+    },
+    "gecerlilik": "2026-01-01",
+    "pekAlt": 33030,
+    "pekUst": 297270,
+    "isciSgk": 14,
+    "isciIssizlik": 1,
+    "isverenIssizlik": 2,
+    "isverenSgk": {
+      "tesviksiz": 21.75,
+      "imalatDisi": 19.75,
+      "imalat": 16.75
+    },
+    "not": "İşveren SGK payı: kısa vadeli %2,25 + MYÖ %12 + GSS %7,5. Genel prim indirimi imalatta 5, imalat dışında 2 puandır ve işverenin yasal şartları sağlamasına bağlıdır."
+  },
+  "damgaVergisi": {
+    "baslik": "Ücretlerde damga vergisi",
+    "dayanak": "488 sayılı Damga Vergisi Kanunu (1) sayılı tablo IV-1-b; asgari ücrete isabet eden kısım istisnadır",
+    "kaynak": {
+      "ad": "Gelir İdaresi Başkanlığı",
+      "url": "https://www.gib.gov.tr"
+    },
+    "oranBinde": 7.59
+  },
+  "kidemTavani": {
+    "baslik": "Kıdem tazminatı tavanı",
+    "dayanak": "Hazine ve Maliye Bakanlığı Mali ve Sosyal Haklar Genelgesi (03.07.2026, Sıra No 5)",
+    "kaynak": {
+      "ad": "Hazine ve Maliye Bakanlığı",
+      "url": "https://www.hmb.gov.tr"
+    },
+    "donemler": [
+      {
+        "baslangic": "2026-07-01",
+        "bitis": "2026-12-31",
+        "tutar": 73729.87
+      },
+      {
+        "baslangic": "2026-01-01",
+        "bitis": "2026-06-30",
+        "tutar": 64948.77
+      }
+    ]
+  },
+  "ihbarSureleri": {
+    "baslik": "İhbar süreleri",
+    "dayanak": "4857 sayılı İş Kanunu md. 17",
+    "kaynak": {
+      "ad": "Mevzuat Bilgi Sistemi",
+      "url": "https://www.mevzuat.gov.tr/mevzuatmetin/1.5.4857.pdf"
+    },
+    "kademeler": [
+      {
+        "ayEnFazla": 6,
+        "hafta": 2
+      },
+      {
+        "ayEnFazla": 18,
+        "hafta": 4
+      },
+      {
+        "ayEnFazla": 36,
+        "hafta": 6
+      },
+      {
+        "ayEnFazla": null,
+        "hafta": 8
+      }
+    ]
   }
 }

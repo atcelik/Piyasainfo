@@ -62,7 +62,7 @@ export default async function HomePage() {
   const cryptoRows: BoardRow[] = crypto.slice(0, 5).map((c) => ({ name: c.name, value: c.priceUsd, change: c.changePct24h, prefix: "$", href: `/piyasalar/kripto/${c.symbol}` }));
   const parityRows: BoardRow[] = parities.map((q) => ({ name: q.label ?? q.name, value: q.price, change: q.changePct, decimals: q.decimals, href: q.href }));
 
-  const cards = rateCards();
+  const cards = rateCards().slice(0, 4);
   const bilanco = analyses.filter((p) => p.type === "bilanco").slice(0, 4);
   const dosya = news.filter((p) => p.tags.includes("fon-krizi")).slice(0, 4);
   const cal = getCalendar();

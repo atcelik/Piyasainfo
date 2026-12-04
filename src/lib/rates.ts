@@ -3,6 +3,7 @@
 
 import data from "../../content/resmi-oranlar.json";
 import type { DebtTier, LimitTier, TermTier } from "./calc";
+import type { IhbarKademe, KidemDonemi, PayrollParams, TaxBracket } from "./payroll";
 
 export type Source = { ad: string; url: string };
 export type KiraAy = { ay: string; oran: number | null; not?: string };
@@ -24,7 +25,38 @@ export const RATES = data as unknown as {
   mevduatStopaji: { baslik: string; dayanak: string; kaynak: Source; gecerlilik: string; kademeler: TermTier[] };
   krediVergi: { baslik: string; aciklama: string; kaynak: Source; turler: Record<"ihtiyac" | "tasit" | "konut", { kkdf: number; bsmv: number }> };
   asgariUcret: { baslik: string; kaynak: Source; gecerlilik: string; net: number; brut: number };
+  gelirVergisi: { baslik: string; dayanak: string; kaynak: Source; gecerlilik: string; aciklama: string; dilimler: TaxBracket[] };
+  sgk: {
+    baslik: string;
+    dayanak: string;
+    kaynak: Source;
+    gecerlilik: string;
+    pekAlt: number;
+    pekUst: number;
+    isciSgk: number;
+    isciIssizlik: number;
+    isverenIssizlik: number;
+    isverenSgk: { tesviksiz: number; imalatDisi: number; imalat: number };
+    not: string;
+  };
+  damgaVergisi: { baslik: string; dayanak: string; kaynak: Source; oranBinde: number };
+  kidemTavani: { baslik: string; dayanak: string; kaynak: Source; donemler: KidemDonemi[] };
+  ihbarSureleri: { baslik: string; dayanak: string; kaynak: Source; kademeler: IhbarKademe[] };
 };
+
+/** Maaş aracı için bordro parametreleri (işveren SGK oranı hariç) */
+export function payrollBase(): Omit<PayrollParams, "isverenSgk"> {
+  return {
+    dilimler: RATES.gelirVergisi.dilimler,
+    pekAlt: RATES.sgk.pekAlt,
+    pekUst: RATES.sgk.pekUst,
+    isciSgk: RATES.sgk.isciSgk,
+    isciIssizlik: RATES.sgk.isciIssizlik,
+    isverenIssizlik: RATES.sgk.isverenIssizlik,
+    damgaBinde: RATES.damgaVergisi.oranBinde,
+    asgariBrut: RATES.asgariUcret.brut,
+  };
+}
 
 const AYLAR = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"];
 
@@ -84,5 +116,41 @@ export function rateCards(): RateCard[] {
       date: RATES.mevduatStopaji.gecerlilik,
       href: "/araclar/mevduat-hesaplama",
     },
+    {
+      key: "kidem",
+      title: "Kıdem tazminatı tavanı",
+      value: `${tlKisa(RATES.kidemTavani.donemler[0].tutar)}`,
+      source: RATES.kidemTavani.kaynak,
+      date: RATES.kidemTavani.donemler[0].baslangic,
+      href: "/araclar/kidem-tazminati-hesaplama",
+    },
+    {
+      key: "asgari-ucret",
+      title: "Net asgari ücret (2026)",
+      value: `${tlKisa(RATES.asgariUcret.net)}`,
+      source: RATES.asgariUcret.kaynak,
+      date: RATES.asgariUcret.gecerlilik,
+      href: "/araclar/maas-hesaplama",
+    },
+    {
+      key: "sgk-tavan",
+      title: "SGK prim tavanı (aylık)",
+      value: `${tlKisa(RATES.sgk.pekUst)}`,
+      source: RATES.sgk.kaynak,
+      date: RATES.sgk.gecerlilik,
+      href: "/araclar/maas-hesaplama",
+    },
+    {
+      key: "gv-dilim",
+      title: "Gelir vergisi ilk dilimi (%15)",
+      value: `${tlKisa(RATES.gelirVergisi.dilimler[0].ustSinir ?? 0)}`,
+      source: RATES.gelirVergisi.kaynak,
+      date: RATES.gelirVergisi.gecerlilik,
+      href: "/araclar/maas-hesaplama",
+    },
   ];
+}
+
+function tlKisa(n: number): string {
+  return `${n.toLocaleString("tr-TR", { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 })} ₺`;
 }

@@ -29,7 +29,7 @@ npm test                        # birim testleri (Node 22.6+)
 | Resmi oranlar | `/resmi-oranlar` (kira artışı, kart faizi, asgari ödeme, stopaj, KKDF/BSMV, asgari ücret) |
 | Detay + grafik | `/piyasalar/doviz/USDTRY`, `/piyasalar/kripto/BTC` … |
 | İçerik | `/haberler` (+ `/haberler/kategori/[kategori]`), `/bulten`, `/analiz`, `/blog` |
-| Araçlar | `/araclar/kira-artis-hesaplama`, `kredi-hesaplama`, `kredi-karti-hesaplama`, `mevduat-hesaplama`, `doviz-cevirici`, `altin-cevirici`, `kripto-cevirici`, `capraz-kur` |
+| Araçlar | `/araclar/kira-artis-hesaplama`, `kredi-hesaplama`, `kredi-karti-hesaplama`, `maas-hesaplama`, `kidem-tazminati-hesaplama`, `mevduat-hesaplama`, `doviz-cevirici`, `altin-cevirici`, `kripto-cevirici`, `capraz-kur` |
 | Diğer | `/ekonomik-takvim`, `/hakkimizda`, `/yayin-ilkeleri`, `/iletisim`, `/yasal-uyari`, `/gizlilik`, `sitemap.xml`, `robots.txt` |
 | API | `/api/quotes?ids=USDTRY,GRAM`, `/api/chart?id=USDTRY&range=1mo`, `/api/iletisim` ve `/api/bulten` (POST) |
 

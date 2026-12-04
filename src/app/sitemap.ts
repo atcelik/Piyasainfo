@@ -22,6 +22,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ["/resmi-oranlar", 0.9, "weekly"],
     ["/yayin-ilkeleri", 0.3, "yearly"],
     ["/araclar/kredi-hesaplama", 0.7, "monthly"],
+    ["/araclar/maas-hesaplama", 0.9, "monthly"],
+    ["/araclar/kidem-tazminati-hesaplama", 0.8, "monthly"],
     ["/araclar/mevduat-hesaplama", 0.6, "monthly"],
     ["/araclar/doviz-cevirici", 0.7, "daily"],
     ["/araclar/altin-cevirici", 0.7, "daily"],

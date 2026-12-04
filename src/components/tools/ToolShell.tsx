@@ -11,7 +11,7 @@ export function ToolShell({ title, description, children, faqs = [], about, chec
     <>
       <PageHeader title={title} description={description} crumbs={[{ label: "Araçlar", href: "/araclar" }, { label: title }]} />
       <Container className="grid gap-6 py-8 lg:grid-cols-[1fr_260px]">
-        <div className="space-y-6">
+        <div className="min-w-0 space-y-6">
           <Card className="p-5 sm:p-6">{children}</Card>
           {checked && (
             <p className="-mt-3 text-xs text-muted">
