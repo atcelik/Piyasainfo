@@ -82,7 +82,7 @@ export async function yahooMany(symbols: string[], concurrency = 8): Promise<Map
 export async function binanceTickers(symbols: string[]): Promise<BinanceTicker[]> {
   if (!symbols.length) return [];
   const param = encodeURIComponent(JSON.stringify(symbols));
-  const json = await fetchJson(`https://api.binance.com/api/v3/ticker/24hr?symbols=${param}`, { revalidate: 30 });
+  const json = await fetchJson(`https://data-api.binance.vision/api/v3/ticker/24hr?symbols=${param}`, { revalidate: 30 });
   return json ? parseBinanceTickers(json) : [];
 }
 

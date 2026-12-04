@@ -32,20 +32,30 @@ npm test                        # birim testleri (Node 22.6+)
 | Diğer | `/ekonomik-takvim`, `/hakkimizda`, `/iletisim`, `/yasal-uyari`, `/gizlilik`, `sitemap.xml`, `robots.txt` |
 | API | `/api/quotes?ids=USDTRY,XU100,GRAM`, `/api/chart?id=THYAO&range=1mo`, `/api/iletisim` (POST) |
 
-## Veri kaynakları
+## Veri kaynakları (yalnızca ücretsiz)
 
-Tüm istekler sunucu tarafında yapılır ve Next.js önbelleğiyle saklanır (fiyatlar 30–60 sn, grafikler aralığa göre 1 dk–6 saat).
+Projede ücretli API yoktur ve anahtar gerektiren bir kaynak zorunlu değildir. Tüm istekler sunucu tarafında yapılır ve Next.js önbelleğinde tutulur. Böylece ziyaretçi sayısından bağımsız olarak kaynaklara dakikada yalnızca birkaç istek gider.
 
-| Veri | Kaynak | Not |
-|---|---|---|
-| BIST endeks ve hisseleri, döviz, dünya endeksleri, emtia, grafikler | Yahoo Finance (resmi olmayan chart API) | Anahtar gerekmez. BIST verisi ~15 dk gecikmelidir. |
-| Kripto fiyatları | Binance + CoinGecko | CoinGecko limitleri için isteğe bağlı `COINGECKO_API_KEY`. |
-| TCMB gösterge kurları | `tcmb.gov.tr/kurlar/today.xml` | Döviz sayfasındaki tablo ve çeviricideki diğer para birimleri. |
-| Gram ve ziynet altın | Hesaplama | ons × USD/TRY ÷ 31,1035; ziynetlerde 22 ayar (0,916). İşçilik hariç teorik değer. |
+| Veri | Birincil kaynak | Yedek | Önbellek |
+|---|---|---|---|
+| Kripto (BTC, ETH…) | Binance herkese açık piyasa verisi (`data-api.binance.vision`) | Yahoo Finance | 30 sn |
+| Kripto listesi (ilk 50) | CoinGecko ücretsiz API | Binance | 120 sn |
+| USD/TRY, EUR/TRY ve diğer kurlar | Yahoo Finance | Binance USDT/TRY (USD/TRY için) | 60 sn |
+| TCMB gösterge kurları | `tcmb.gov.tr/kurlar/today.xml` (resmi, herkese açık) | — | 30 dk |
+| Ons altın | Yahoo Finance (GC=F) | Binance PAXG/USDT | 60 sn |
+| Gram ve ziynet altın | Hesaplama: ons × USD/TRY ÷ 31,1035 | — | — |
+| BIST, dünya endeksleri, emtia, grafikler | Yahoo Finance | — | 1 dk–6 saat |
 
-**Önemli:** Yahoo Finance resmi bir API değildir ve ticari kullanım koşulları kısıtlayıcıdır. Gerçek zamanlı BIST verisi Borsa İstanbul lisansı gerektirir. Ticari yayında lisanslı bir veri sağlayıcısına (ör. Matriks, Foreks, Finnhub, Twelve Data) geçmeniz önerilir. Sağlayıcılar `src/lib/market/providers.ts` içinde izole edildiği için değişiklik yalnızca bu dosyayı ve `service.ts` dosyasını etkiler.
+### Bilinmesi gereken riskler
 
-Takip edilen semboller `src/lib/market/instruments.ts` içinde. Hisse veya döviz eklemek için listeye bir satır eklemeniz yeterli.
+- **BIST verisi lisanslıdır.** Borsa İstanbul verilerinin yayını, Borsa İstanbul veya yetkili dağıtıcılarıyla yapılan sözleşmeye bağlıdır. Ücretsiz ve lisanslı bir BIST fiyat kaynağı yoktur (TradingView'in ücretsiz widget'ları da BIST'i kapsamaz).
+- **Yahoo Finance resmi bir API değildir.** Anahtar istemez ama haber vermeden değişebilir veya erişimi kısıtlayabilir. Kod bu durumda sayfayı bozmaz, fiyat yerine "—" gösterir.
+- **Binance** herkese açık piyasa verisi için ayrı bir kullanım politikası yayımlamamıştır; makul kullanım çerçevesinde kullanılır. `USDT/TRY` fiyatı resmi USD/TRY kurundan biraz farklı olabilir, bu yüzden yalnızca yedek olarak kullanılır.
+- **CoinGecko** ücretsiz planı kaynak gösterilmesini ister; sitede kaynak notu bulunur.
+
+BIST fiyatlarını yasal risk olmadan kaldırmak isterseniz `src/lib/market/instruments.ts` içinde `BIST_STOCKS` ve `BIST_INDICES` listelerini boşaltmanız ve menüden "Canlı Borsa"yı çıkarmanız yeterlidir.
+
+Takip edilen semboller `src/lib/market/instruments.ts` içindedir. Kaynak bağlantıları `src/lib/market/providers.ts` içinde izole edilmiştir.
 
 ## İçerik yönetimi
 
@@ -80,7 +90,7 @@ Markdown metni…
 |---|---|
 | `NEXT_PUBLIC_SITE_URL` | Canlı adres (canonical, sitemap, Open Graph). Varsayılan `https://piyasainfo.com` |
 | `MARKET_DATA_MODE` | `live` (varsayılan) veya `demo` |
-| `COINGECKO_API_KEY` | İsteğe bağlı CoinGecko Demo API anahtarı |
+| `COINGECKO_API_KEY` | İsteğe bağlı, ücretsiz CoinGecko Demo anahtarı (limitleri yükseltir) |
 | `CONTACT_WEBHOOK_URL` | İletişim formu mesajlarının gönderileceği webhook (Slack, Make, Zapier…). Tanımsızsa mesajlar sunucu kaydına yazılır. |
 
 ## Proje yapısı

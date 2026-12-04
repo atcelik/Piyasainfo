@@ -106,6 +106,24 @@ async function liveQuotes(insts: Instrument[]): Promise<Quote[]> {
       });
     }
   }
+
+  // Ons altın için yedek: Binance PAXG/USDT (1 PAXG = 1 troy ons fiziki altın, spot fiyatı yakından izler)
+  const ons = quotes.find((q) => q.id === "XAUUSD");
+  if (ons && ons.price == null) {
+    const [t] = await binanceTickers(["PAXGUSDT"]);
+    if (t?.price != null) {
+      Object.assign(ons, {
+        price: t.price,
+        change: t.change,
+        changePct: t.changePct,
+        high: t.high,
+        low: t.low,
+        prevClose: t.change != null ? t.price - t.change : null,
+        updatedAt: t.closeTime ?? Date.now(),
+        source: "Binance (PAXG/USDT, ons altın yaklaşığı)",
+      });
+    }
+  }
   return quotes;
 }
 
