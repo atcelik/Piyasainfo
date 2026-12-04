@@ -5,6 +5,7 @@ date: 2026-11-21T15:00
 author: Piyasa Info Haber
 category: borsa
 sample: true
+draft: true
 tags: [temettü, borsa]
 ---
 

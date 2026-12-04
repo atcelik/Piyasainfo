@@ -5,6 +5,7 @@ date: 2026-11-15T13:00
 author: Piyasa Info Haber
 category: kripto
 sample: true
+draft: true
 tags: [kripto, düzenleme, güvenlik]
 ---
 

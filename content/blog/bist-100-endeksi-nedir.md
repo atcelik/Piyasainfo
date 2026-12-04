@@ -27,4 +27,4 @@ BIST 100, **fiili dolaşımdaki pay oranı ile ağırlıklandırılmış piyasa 
 
 Yüksek enflasyon ve kur değişimi dönemlerinde endeksin TL bazında yükselmesi, dolar bazında da değer kazandığı anlamına gelmez. Uzun vadeli karşılaştırmalarda endeksi dolar veya reel bazda değerlendirmek daha anlamlıdır.
 
-Endeks ve hisselerin güncel değerleri için [Canlı Borsa](/piyasalar/borsa) sayfamızı ziyaret edebilirsiniz.
+Borsa İstanbul'daki gelişmeleri [Borsa haberleri](/haberler/kategori/borsa) sayfamızdan takip edebilirsiniz.

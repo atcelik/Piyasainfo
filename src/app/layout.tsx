@@ -1,32 +1,33 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
+import { Manrope, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { SITE } from "@/lib/site";
-import { Header } from "@/components/Header";
+import { BreakingBand, Header } from "@/components/Header";
+import { getPosts } from "@/lib/content";
 import { Footer } from "@/components/Footer";
 import { TickerBar } from "@/components/TickerBar";
 import { themeInitScript } from "@/components/ThemeToggle";
 import { getQuotes, isDemo } from "@/lib/market/service";
 import { TICKER_IDS } from "@/lib/market/instruments";
 
-const inter = Inter({ subsets: ["latin", "latin-ext"], variable: "--font-inter", display: "swap" });
+const manrope = Manrope({ subsets: ["latin", "latin-ext"], variable: "--font-manrope", display: "swap" });
 const mono = JetBrains_Mono({ subsets: ["latin", "latin-ext"], variable: "--font-mono-face", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: {
-    default: `${SITE.name} | Canlı Piyasa Verileri ve Finans Haberleri`,
+    default: `${SITE.name} | Döviz, Altın, Resmi Oranlar ve Finans Haberleri`,
     template: `%s | ${SITE.name}`,
   },
   description: SITE.description,
   applicationName: SITE.name,
-  keywords: ["borsa", "döviz", "altın fiyatları", "kripto para", "BIST 100", "dolar", "euro", "gram altın", "finans haberleri"],
+  keywords: ["döviz", "altın fiyatları", "kira artış oranı", "kredi hesaplama", "kredi kartı asgari ödeme", "dolar", "gram altın", "finans haberleri"],
   openGraph: {
     type: "website",
     locale: SITE.locale,
     siteName: SITE.name,
     url: SITE.url,
-    title: `${SITE.name} | Canlı Piyasa Verileri ve Finans Haberleri`,
+    title: `${SITE.name} | Döviz, Altın, Resmi Oranlar ve Finans Haberleri`,
     description: SITE.description,
   },
   twitter: { card: "summary_large_image" },
@@ -36,15 +37,16 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#0b0f17" },
+    { media: "(prefers-color-scheme: light)", color: "#0a1f44" },
+    { media: "(prefers-color-scheme: dark)", color: "#0a1430" },
   ],
 };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const ticker = await getQuotes(TICKER_IDS);
+  const breaking = getPosts("haberler")[0];
   return (
-    <html lang="tr" suppressHydrationWarning className={`${inter.variable} ${mono.variable}`}>
+    <html lang="tr" suppressHydrationWarning className={`${manrope.variable} ${mono.variable}`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
@@ -54,9 +56,10 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         </a>
         <Header />
         <TickerBar initial={ticker} />
+        <BreakingBand title={breaking?.title} href={breaking?.url} />
         {isDemo() && (
           <div className="bg-warn/15 px-4 py-1.5 text-center text-xs font-medium">
-            Demo modu: gösterilen fiyatlar örnek veridir. Canlı veri için MARKET_DATA_MODE=live kullanın.
+            Demo modu: fiyatlar örnek veridir. Canlı veri için MARKET_DATA_MODE=live kullanın.
           </div>
         )}
         <main id="icerik">{children}</main>

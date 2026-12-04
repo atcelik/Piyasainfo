@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ToolShell } from "@/components/tools/ToolShell";
 import { LoanCalculator } from "@/components/tools/LoanCalculator";
+import { RATES } from "@/lib/rates";
+import { formatDate } from "@/lib/format";
 
 export const metadata: Metadata = {
   title: "Kredi Hesaplama: Taksit ve Ödeme Planı",
@@ -14,6 +16,7 @@ export default function Page() {
     <ToolShell
       title="Kredi Hesaplama"
       description="Kredi tutarı, aylık faiz ve vadeyi girerek taksitinizi ve ödeme planınızı görün."
+      checked={formatDate(RATES.kontrol)}
       faqs={[
         { q: "Kredi taksiti nasıl hesaplanır?", a: "Eşit taksitli kredilerde taksit, anapara × r × (1+r)^n / ((1+r)^n − 1) formülüyle bulunur. r, KKDF ve BSMV dahil efektif aylık orandır; n ise vadedir." },
         { q: "KKDF ve BSMV nedir?", a: "KKDF (Kaynak Kullanımını Destekleme Fonu) ve BSMV (Banka ve Sigorta Muameleleri Vergisi), bireysel kredilerde faiz tutarı üzerinden alınan yasal kesintilerdir. Konut kredilerinde uygulanmaz. Oranlar mevzuatla değişebileceği için bankanızın uyguladığı oranları kontrol edin." },
@@ -33,7 +36,7 @@ export default function Page() {
         </>
       }
     >
-      <LoanCalculator />
+      <LoanCalculator taxes={RATES.krediVergi.turler} />
     </ToolShell>
   );
 }

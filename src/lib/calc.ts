@@ -120,3 +120,52 @@ export function convert(amount: number, fromTry: number, toTry: number): number 
   if (!Number.isFinite(amount) || !(fromTry > 0) || !(toTry > 0)) return null;
   return (amount * fromTry) / toTry;
 }
+
+// ---------------- Resmi oranlara bağlı hesaplar ----------------
+
+export type LimitTier = { limitEnFazla: number | null; oran: number };
+export type DebtTier = { borcEnFazla: number | null; akdi: number; gecikme: number; oncekiAkdi?: number };
+export type TermTier = { vadeGunEnFazla: number | null; oran: number; etiket?: string };
+
+/** Kart limitine göre asgari ödeme oranı (kademe üst sınırı dahildir: 100.000 TL limit → ilk kademe) */
+export function asgariOdemeOrani(limit: number, tiers: LimitTier[]): number | null {
+  if (!(limit > 0)) return null;
+  const t = tiers.find((x) => x.limitEnFazla == null || limit <= x.limitEnFazla);
+  return t ? t.oran : null;
+}
+
+export type KartSonuc = {
+  asgariOran: number;
+  asgariTutar: number;
+  akdiOran: number;
+  /** Yalnızca asgari ödenirse kalan borca bir ayda işleyecek akdi faiz (vergi ve fon hariç) */
+  kalanaFaiz: number;
+};
+
+export function krediKartiHesapla(limit: number, donemBorcu: number, limitTiers: LimitTier[], debtTiers: DebtTier[]): KartSonuc | null {
+  const asgariOran = asgariOdemeOrani(limit, limitTiers);
+  if (asgariOran == null || !(donemBorcu >= 0)) return null;
+  const k = debtTiers.find((x) => x.borcEnFazla == null || donemBorcu < x.borcEnFazla);
+  if (!k) return null;
+  const asgariTutar = (donemBorcu * asgariOran) / 100;
+  return {
+    asgariOran,
+    asgariTutar,
+    akdiOran: k.akdi,
+    kalanaFaiz: ((donemBorcu - asgariTutar) * k.akdi) / 100,
+  };
+}
+
+/** Vade gününe göre stopaj oranı */
+export function stopajOrani(days: number, tiers: TermTier[]): number | null {
+  if (!(days > 0)) return null;
+  const t = tiers.find((x) => x.vadeGunEnFazla == null || days <= x.vadeGunEnFazla);
+  return t ? t.oran : null;
+}
+
+/** Yasal üst sınırla yeni kira */
+export function yeniKira(kira: number, oranPct: number): { yeni: number; artis: number } | null {
+  if (!(kira > 0) || !(oranPct >= 0)) return null;
+  const artis = (kira * oranPct) / 100;
+  return { yeni: kira + artis, artis };
+}

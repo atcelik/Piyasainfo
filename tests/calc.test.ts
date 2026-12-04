@@ -44,3 +44,35 @@ test("reel getiri ve dönüşüm", () => {
   assert.equal(convert(100, 45, 1), 4500);
   assert.equal(convert(100, 0, 1), null);
 });
+
+import { asgariOdemeOrani, krediKartiHesapla, stopajOrani, yeniKira } from "../src/lib/calc.ts";
+import rates from "../content/resmi-oranlar.json" with { type: "json" };
+
+test("asgari ödeme kademeleri (BDDK 11605)", () => {
+  const t = rates.kartAsgariOdeme.kademeler;
+  assert.equal(asgariOdemeOrani(50000, t), 20);
+  assert.equal(asgariOdemeOrani(100000, t), 20);
+  assert.equal(asgariOdemeOrani(100001, t), 30);
+  assert.equal(asgariOdemeOrani(200000, t), 30);
+  assert.equal(asgariOdemeOrani(250000, t), 40);
+  assert.equal(asgariOdemeOrani(0, t), null);
+});
+
+test("kredi kartı hesabı", () => {
+  const r = krediKartiHesapla(150000, 40000, rates.kartAsgariOdeme.kademeler, rates.kartFaiz.kademeler)!;
+  assert.equal(r.asgariOran, 30);
+  assert.equal(r.asgariTutar, 12000);
+  assert.equal(r.akdiOran, 3.58);
+  assert.ok(Math.abs(r.kalanaFaiz - 1002.4) < 1e-9);
+  assert.equal(krediKartiHesapla(50000, 29999, rates.kartAsgariOdeme.kademeler, rates.kartFaiz.kademeler)!.akdiOran, 3.08);
+  assert.equal(krediKartiHesapla(50000, 30000, rates.kartAsgariOdeme.kademeler, rates.kartFaiz.kademeler)!.akdiOran, 3.58);
+});
+
+test("stopaj ve kira", () => {
+  const t = rates.mevduatStopaji.kademeler;
+  assert.equal(stopajOrani(32, t), 17.5);
+  assert.equal(stopajOrani(182, t), 17.5);
+  assert.equal(stopajOrani(183, t), 15);
+  assert.equal(stopajOrani(400, t), 10);
+  assert.deepEqual(yeniKira(20000, 31.23), { yeni: 26246, artis: 6246 });
+});

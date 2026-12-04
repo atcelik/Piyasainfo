@@ -5,6 +5,7 @@ date: 2026-11-30T21:00
 author: Piyasa Info Haber
 category: piyasalar
 sample: true
+draft: true
 tags: [gündem, haftalık]
 ---
 

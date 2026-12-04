@@ -14,7 +14,7 @@ export async function GET(req: NextRequest) {
         .filter((s) => s === "GRAM" || !!getInstrument(s)),
     ),
   ).slice(0, 60);
-  if (!ids.length) return NextResponse.json({ error: "Geçerli bir sembol belirtin (ids=USDTRY,XU100)" }, { status: 400 });
+  if (!ids.length) return NextResponse.json({ error: "Geçerli bir sembol belirtin (ids=USDTRY,GRAM)" }, { status: 400 });
   const quotes = await getQuotes(ids);
   return NextResponse.json(
     { quotes, fetchedAt: Date.now() },

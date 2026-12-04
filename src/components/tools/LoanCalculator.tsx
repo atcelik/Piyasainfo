@@ -5,7 +5,7 @@ import { loanSchedule } from "@/lib/calc";
 import { formatNumber, parseTrNumber } from "@/lib/format";
 import { cn } from "../ui";
 
-type LoanType = "ihtiyac" | "tasit" | "konut";
+export type LoanType = "ihtiyac" | "tasit" | "konut";
 
 const PRESETS: Record<LoanType, { label: string; rate: string; months: string; kkdf: string; bsmv: string; amount: string }> = {
   ihtiyac: { label: "İhtiyaç", rate: "3,50", months: "24", kkdf: "15", bsmv: "15", amount: "100.000" },
@@ -33,7 +33,7 @@ function Field({ id, label, value, onChange, suffix }: { id: string; label: stri
   );
 }
 
-export function LoanCalculator() {
+export function LoanCalculator({ taxes }: { taxes?: Record<LoanType, { kkdf: number; bsmv: number }> }) {
   const [type, setType] = useState<LoanType>("ihtiyac");
   const [amount, setAmount] = useState(PRESETS.ihtiyac.amount);
   const [rate, setRate] = useState(PRESETS.ihtiyac.rate);
@@ -43,7 +43,7 @@ export function LoanCalculator() {
   const [showAll, setShowAll] = useState(false);
 
   function choose(t: LoanType) {
-    const p = PRESETS[t];
+    const p = { ...PRESETS[t], ...(taxes ? { kkdf: String(taxes[t].kkdf), bsmv: String(taxes[t].bsmv) } : {}) };
     setType(t);
     setAmount(p.amount);
     setRate(p.rate);

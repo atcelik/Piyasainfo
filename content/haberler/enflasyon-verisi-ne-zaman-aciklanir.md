@@ -5,6 +5,7 @@ date: 2026-11-27T12:00
 author: Piyasa Info Haber
 category: ekonomi
 sample: true
+draft: true
 tags: [enflasyon, TÜİK, takvim]
 ---
 

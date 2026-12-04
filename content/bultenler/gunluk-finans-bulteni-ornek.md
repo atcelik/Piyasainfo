@@ -5,6 +5,7 @@ date: 2026-12-03T08:00
 author: Piyasa Info Editör
 type: gunluk
 sample: true
+draft: true
 tags: [bülten, günlük]
 ---
 

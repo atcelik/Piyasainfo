@@ -25,12 +25,13 @@ npm test                        # birim testleri (Node 22.6+)
 | Bölüm | Adres |
 |---|---|
 | Ana sayfa | `/` (göstergeler, haberler, bülten, yükselen/düşen hisseler, takvim, yatırımcı profili anketi) |
-| Piyasalar | `/piyasalar`, `/piyasalar/borsa`, `/piyasalar/doviz`, `/piyasalar/altin`, `/piyasalar/kripto`, `/piyasalar/endeksler`, `/piyasalar/emtia` |
-| Detay + grafik | `/piyasalar/borsa/THYAO`, `/piyasalar/doviz/USDTRY`, `/piyasalar/kripto/BTC`, `/piyasalar/endeksler/SPX`, `/piyasalar/emtia/BRENT` … |
+| Piyasalar | `/piyasalar`, `/piyasalar/doviz`, `/piyasalar/altin`, `/piyasalar/kripto` (Borsa İstanbul fiyatları bilinçli olarak yok) |
+| Resmi oranlar | `/resmi-oranlar` (kira artışı, kart faizi, asgari ödeme, stopaj, KKDF/BSMV, asgari ücret) |
+| Detay + grafik | `/piyasalar/doviz/USDTRY`, `/piyasalar/kripto/BTC` … |
 | İçerik | `/haberler` (+ `/haberler/kategori/[kategori]`), `/bulten`, `/analiz`, `/blog` |
-| Araçlar | `/araclar/kredi-hesaplama`, `mevduat-hesaplama`, `doviz-cevirici`, `altin-cevirici`, `kripto-cevirici`, `capraz-kur` |
-| Diğer | `/ekonomik-takvim`, `/hakkimizda`, `/iletisim`, `/yasal-uyari`, `/gizlilik`, `sitemap.xml`, `robots.txt` |
-| API | `/api/quotes?ids=USDTRY,XU100,GRAM`, `/api/chart?id=THYAO&range=1mo`, `/api/iletisim` (POST) |
+| Araçlar | `/araclar/kira-artis-hesaplama`, `kredi-hesaplama`, `kredi-karti-hesaplama`, `mevduat-hesaplama`, `doviz-cevirici`, `altin-cevirici`, `kripto-cevirici`, `capraz-kur` |
+| Diğer | `/ekonomik-takvim`, `/hakkimizda`, `/yayin-ilkeleri`, `/iletisim`, `/yasal-uyari`, `/gizlilik`, `sitemap.xml`, `robots.txt` |
+| API | `/api/quotes?ids=USDTRY,GRAM`, `/api/chart?id=USDTRY&range=1mo`, `/api/iletisim` ve `/api/bulten` (POST) |
 
 ## Veri kaynakları (yalnızca ücretsiz)
 
@@ -44,7 +45,7 @@ Projede ücretli API yoktur ve anahtar gerektiren bir kaynak zorunlu değildir. 
 | TCMB gösterge kurları | `tcmb.gov.tr/kurlar/today.xml` (resmi, herkese açık) | — | 30 dk |
 | Ons altın | Yahoo Finance (GC=F) | Binance PAXG/USDT | 60 sn |
 | Gram ve ziynet altın | Hesaplama: ons × USD/TRY ÷ 31,1035 | — | — |
-| BIST, dünya endeksleri, emtia, grafikler | Yahoo Finance | — | 1 dk–6 saat |
+| Döviz ve kripto grafikleri | Yahoo Finance | — | 1 dk–6 saat |
 
 ### Bilinmesi gereken riskler
 
@@ -53,9 +54,13 @@ Projede ücretli API yoktur ve anahtar gerektiren bir kaynak zorunlu değildir. 
 - **Binance** herkese açık piyasa verisi için ayrı bir kullanım politikası yayımlamamıştır; makul kullanım çerçevesinde kullanılır. `USDT/TRY` fiyatı resmi USD/TRY kurundan biraz farklı olabilir, bu yüzden yalnızca yedek olarak kullanılır.
 - **CoinGecko** ücretsiz planı kaynak gösterilmesini ister; sitede kaynak notu bulunur.
 
-BIST fiyatlarını yasal risk olmadan kaldırmak isterseniz `src/lib/market/instruments.ts` içinde `BIST_STOCKS` ve `BIST_INDICES` listelerini boşaltmanız ve menüden "Canlı Borsa"yı çıkarmanız yeterlidir.
+Karar gereği Borsa İstanbul fiyatları, dünya endeksleri ve emtia vadeli fiyatları sitede yer almaz (lisans ve AdSense riski). Borsa bölümü haber, bilanço analizi ve rehberlerle sürer.
 
 Takip edilen semboller `src/lib/market/instruments.ts` içindedir. Kaynak bağlantıları `src/lib/market/providers.ts` içinde izole edilmiştir.
+
+## Resmi oranlar
+
+Hesaplama araçlarının ve `/resmi-oranlar` sayfasının kullandığı tüm yasal oranlar `content/resmi-oranlar.json` dosyasındadır: kira artış üst sınırı (aylara göre), kredi kartı asgari ödeme kademeleri, kart azami faizleri, mevduat stopajı, KKDF/BSMV ve asgari ücret. Yeni oran açıklandığında yalnızca bu dosya güncellenir; `kontrol` alanına kontrol tarihi yazılır. Açıklanmamış veya doğrulanmamış bir değer `null` bırakılır, araç bu durumda kullanıcıdan oranı ister.
 
 ## İçerik yönetimi
 
@@ -91,6 +96,7 @@ Markdown metni…
 | `NEXT_PUBLIC_SITE_URL` | Canlı adres (canonical, sitemap, Open Graph). Varsayılan `https://piyasainfo.com` |
 | `MARKET_DATA_MODE` | `live` (varsayılan) veya `demo` |
 | `COINGECKO_API_KEY` | İsteğe bağlı, ücretsiz CoinGecko Demo anahtarı (limitleri yükseltir) |
+| `NEWSLETTER_WEBHOOK_URL` | Bülten aboneliklerinin iletileceği webhook (e-posta servisi). Tanımsızsa sunucu kaydına yazılır. |
 | `CONTACT_WEBHOOK_URL` | İletişim formu mesajlarının gönderileceği webhook (Slack, Make, Zapier…). Tanımsızsa mesajlar sunucu kaydına yazılır. |
 
 ## Proje yapısı

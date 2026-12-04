@@ -84,6 +84,8 @@ export type Post = {
   category?: string;
   type?: string;
   tags: string[];
+  image?: string;
+  featured: boolean;
   sample: boolean;
   draft: boolean;
   readingMinutes: number;
@@ -119,6 +121,8 @@ const loadCollection = cache((key: CollectionKey): Post[] => {
         category: data.category ? str(data.category) : undefined,
         type: data.type ? str(data.type) : undefined,
         tags: Array.isArray(data.tags) ? data.tags : [],
+        image: data.image ? str(data.image) : undefined,
+        featured: data.featured === true,
         sample: data.sample === true,
         draft: data.draft === true,
         readingMinutes: readingTime(body),

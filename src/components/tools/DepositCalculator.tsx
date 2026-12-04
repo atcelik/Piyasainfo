@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { depositReturn, realReturnPct } from "@/lib/calc";
+import { depositReturn, realReturnPct, stopajOrani, type TermTier } from "@/lib/calc";
 import { formatNumber, parseTrNumber } from "@/lib/format";
 
 function Field({ id, label, value, onChange, suffix }: { id: string; label: string; value: string; onChange: (v: string) => void; suffix?: string }) {
@@ -24,11 +24,13 @@ function Field({ id, label, value, onChange, suffix }: { id: string; label: stri
   );
 }
 
-export function DepositCalculator() {
+export function DepositCalculator({ tiers }: { tiers: TermTier[] }) {
   const [amount, setAmount] = useState("100.000");
   const [rate, setRate] = useState("40");
   const [days, setDays] = useState("32");
-  const [tax, setTax] = useState("15");
+  const [taxInput, setTax] = useState<string | null>(null);
+  const autoTax = stopajOrani(parseTrNumber(days), tiers);
+  const tax = taxInput ?? (autoTax != null ? String(autoTax).replace(".", ",") : "");
   const [inflation, setInflation] = useState("30");
 
   const r = useMemo(
@@ -50,7 +52,7 @@ export function DepositCalculator() {
         <Field id="dp-amount" label="Anapara" value={amount} onChange={setAmount} suffix="₺" />
         <Field id="dp-rate" label="Yıllık brüt faiz" value={rate} onChange={setRate} suffix="%" />
         <Field id="dp-days" label="Vade" value={days} onChange={setDays} suffix="gün" />
-        <Field id="dp-tax" label="Stopaj" value={tax} onChange={setTax} suffix="%" />
+        <Field id="dp-tax" label={taxInput == null ? "Stopaj (vadeye göre)" : "Stopaj (elle)"} value={tax} onChange={setTax} suffix="%" />
         <Field id="dp-infl" label="Yıllık enflasyon" value={inflation} onChange={setInflation} suffix="%" />
       </div>
       {r ? (
@@ -80,8 +82,9 @@ export function DepositCalculator() {
         <p className="text-sm text-down">Lütfen geçerli değerler girin.</p>
       )}
       <p className="text-xs text-muted">
-        Basit faiz ile, yılı 365 gün kabul ederek hesaplanır. Stopaj oranı vade ve mevzuata göre değişebilir; bankanızın
-        uyguladığı oranı girin. Reel getiri, net yıllık faizin yıllık enflasyona göre Fisher denklemiyle düzeltilmiş halidir.
+        Basit faiz ile, yılı 365 gün kabul ederek hesaplanır. Stopaj, TL vadeli mevduat için vadeye göre güncel orandan
+        otomatik seçilir (6 aya kadar, 1 yıla kadar, 1 yıldan uzun); farklıysa elle değiştirebilirsiniz. Reel getiri, net
+        yıllık faizin yıllık enflasyona göre Fisher denklemiyle düzeltilmiş halidir.
       </p>
     </div>
   );

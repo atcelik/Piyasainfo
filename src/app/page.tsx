@@ -1,193 +1,230 @@
 import Link from "next/link";
-import { BIST_STOCKS, HERO_IDS } from "@/lib/market/instruments";
-import { getCrypto, getInstrumentQuotes, getQuotes } from "@/lib/market/service";
-import { getLatest, getPosts } from "@/lib/content";
+import { getCrypto, getGoldBoard, getQuotes } from "@/lib/market/service";
+import { getPosts, type Post } from "@/lib/content";
 import { COUNTRIES, getCalendar, todayIstanbul } from "@/lib/calendar";
-import { formatDate, formatNumber } from "@/lib/format";
-import { Card, ChangeBadge, Container, SectionHeader } from "@/components/ui";
-import { QuoteCards, QuoteTable } from "@/components/QuoteTable";
-import { PostCard, PostListItem } from "@/components/content";
+import { rateCards } from "@/lib/rates";
+import { TOOLS } from "@/lib/site";
+import { Container } from "@/components/ui";
 import { EconomicCalendar } from "@/components/EconomicCalendar";
-import { InvestorProfile } from "@/components/InvestorProfile";
+import { NewsletterForm } from "@/components/NewsletterForm";
+import { CAT_STYLE, CategoryBox, GuideCard, Hero, MarketBoard, NavyBand, SectionTitle, Thumb, type BoardRow } from "@/components/home";
 
 export const revalidate = 60;
 
-const FEATURES = [
-  { href: "/analiz?tur=bilanco", title: "Bilanço Analizleri", desc: "Şirket finansallarını dönemsel karşılaştırmalarla inceleyin." },
-  { href: "/araclar", title: "Piyasa Info Lab", desc: "Kredi, mevduat, döviz ve altın hesaplama araçlarına ulaşın." },
-  { href: "/blog", title: "Paranın İzinde", desc: "Finansal kavramları ve piyasa sinyallerini derinlemesine öğrenin." },
+const QUICK = [
+  ["/araclar/kira-artis-hesaplama", "Kira artışı"],
+  ["/araclar/kredi-hesaplama", "Kredi taksiti"],
+  ["/araclar/kredi-karti-hesaplama", "Kredi kartı asgari ödeme"],
+  ["/araclar/mevduat-hesaplama", "Mevduat getirisi"],
+  ["/araclar/doviz-cevirici", "Döviz çevirici"],
+  ["/araclar/altin-cevirici", "Altın çevirici"],
 ];
 
-export default async function HomePage() {
-  const fxIds = ["USDTRY", "EURTRY", "GBPTRY", "EURUSD", "XAUUSD", "BRENT"];
-  const [hero, fx, stocks, crypto] = await Promise.all([
-    getQuotes(HERO_IDS),
-    getQuotes(fxIds),
-    getInstrumentQuotes(BIST_STOCKS),
-    getCrypto(50),
-  ]);
-  const movers = [...stocks].filter((s) => s.changePct != null).sort((a, b) => (b.changePct ?? 0) - (a.changePct ?? 0));
-  const gainers = movers.slice(0, 5);
-  const losers = movers.slice(-5).reverse();
+const HIGHLIGHTS = [
+  ["/araclar/kira-artis-hesaplama", "Bu ayın kira artış oranı ve hesaplama"],
+  ["/araclar/kredi-karti-hesaplama", "Kredi kartı asgari ödeme oranları"],
+  ["/piyasalar/altin", "Gram ve çeyrek altın bugün ne kadar?"],
+  ["/araclar/mevduat-hesaplama", "Mevduat faizi net getiri hesabı"],
+  ["/resmi-oranlar", "Tüm güncel resmi oranlar"],
+  ["/ekonomik-takvim", "Bu haftanın ekonomik takvimi"],
+];
 
-  const news = getPosts("haberler").slice(0, 6);
-  const bulletin = getPosts("bultenler")[0];
-  const analyses = getPosts("analizler").slice(0, 3);
-  const latest = getLatest(6, ["blog", "analizler"]);
+function uniq(posts: Post[]): Post[] {
+  const seen = new Set<string>();
+  return posts.filter((p) => (seen.has(p.url) ? false : (seen.add(p.url), true)));
+}
+
+export default async function HomePage() {
+  const fxIds = ["USDTRY", "EURTRY", "GBPTRY", "CHFTRY", "SARTRY"];
+  const parityIds = ["EURUSD", "GBPUSD", "USDJPY", "DXY", "XAGUSD"];
+  const [fx, parities, gold, crypto] = await Promise.all([getQuotes(fxIds), getQuotes(parityIds), getGoldBoard(), getCrypto(50)]);
+
+  const news = getPosts("haberler");
+  const analyses = getPosts("analizler");
+  const guides = getPosts("blog");
+  const all = uniq([...news, ...analyses, ...guides].sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || b.date.localeCompare(a.date)));
+  const lead = all[0];
+  const side = all.slice(1, 5);
+  const used = new Set([lead, ...side].filter(Boolean).map((p) => p.url));
+  const fresh = (list: Post[]) => list.filter((p) => !used.has(p.url));
+
+  const boxes = [
+    { name: "Ekonomi", href: "/haberler/kategori/ekonomi", color: CAT_STYLE.ekonomi.col, posts: fresh(news.filter((p) => p.category === "ekonomi" || p.category === "piyasalar")) },
+    { name: "Borsa", href: "/haberler/kategori/borsa", color: CAT_STYLE.borsa.col, posts: fresh([...news.filter((p) => p.category === "borsa"), ...analyses, ...guides.filter((p) => p.tags.includes("borsa"))]) },
+    { name: "Altın, döviz ve kripto", href: "/piyasalar/altin", color: CAT_STYLE.altin.col, posts: fresh([...news.filter((p) => p.category === "kripto"), ...guides.filter((p) => p.tags.some((t) => /altın|döviz|kripto/i.test(t)))]) },
+  ].filter((b) => b.posts.length > 0);
+
+  const fxRows: BoardRow[] = fx.map((q) => ({ name: q.name, value: q.price, change: q.changePct, decimals: 4, href: q.href }));
+  const goldRows: BoardRow[] = [
+    ...gold.items.filter((g) => ["gram", "ceyrek", "yarim", "cumhuriyet"].includes(g.id)).map((g) => ({ name: g.name.replace(" (24 ayar)", ""), value: g.price, change: g.changePct, decimals: 2 })),
+    { name: "Ons ($)", value: gold.ons?.price ?? null, change: gold.ons?.changePct ?? null, decimals: 2 },
+  ];
+  const cryptoRows: BoardRow[] = crypto.slice(0, 5).map((c) => ({ name: c.name, value: c.priceUsd, change: c.changePct24h, prefix: "$", href: `/piyasalar/kripto/${c.symbol}` }));
+  const parityRows: BoardRow[] = parities.map((q) => ({ name: q.label ?? q.name, value: q.price, change: q.changePct, decimals: q.decimals, href: q.href }));
+
+  const cards = rateCards();
+  const bilanco = analyses.filter((p) => p.type === "bilanco").slice(0, 4);
+  const dosya = news.filter((p) => p.tags.includes("fon-krizi")).slice(0, 4);
+  const cal = getCalendar();
   const today = todayIstanbul();
-  const calendar = getCalendar().events.filter((e) => e.date >= today).slice(0, 6);
+  const showCalendar = !(cal.sample && process.env.NODE_ENV === "production");
+  const upcoming = cal.events.filter((e) => e.date >= today).slice(0, 6);
+  const featuredGuide = guides[0];
+  const moreGuides = guides.slice(1, 7);
+  const cryptoNews = news.filter((p) => p.category === "kripto").slice(0, 4);
 
   return (
     <>
-      <section className="border-b border-border bg-surface">
-        <Container className="py-8">
-          <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
-            <div>
-              <h1 className="text-2xl font-extrabold tracking-tight sm:text-3xl">Canlı Piyasa Verileri ve Finans Haberleri</h1>
-              <p className="mt-1 text-muted">Döviz, altın, borsa ve kripto para piyasalarından güncel veriler, haberler ve analizler.</p>
-            </div>
-            <span className="text-xs text-muted">{formatDate(new Date(), { weekday: "long", day: "numeric", month: "long", year: "numeric" })}</span>
+      <Container className="pt-6">
+        {lead ? <Hero lead={lead} side={side} /> : null}
+
+        <section aria-label="Hızlı hesapla" className="mt-5 flex flex-wrap items-center gap-2.5 rounded-2xl bg-surface px-5 py-4">
+          <b className="mr-2 text-[15px]">Hızlı hesapla:</b>
+          {QUICK.map(([href, label]) => (
+            <Link key={href} href={href} className="rounded-full bg-surface-2 px-3.5 py-2.5 text-sm font-bold hover:bg-accent-soft hover:text-accent">
+              {label}
+            </Link>
+          ))}
+        </section>
+
+        <div className="mt-5 flex flex-wrap items-start gap-5">
+          <div className="grid min-w-0 flex-[999_1_620px] gap-5 sm:grid-cols-2 xl:grid-cols-3">
+            {boxes.map((b) => (
+              <CategoryBox key={b.name} name={b.name} color={b.color} href={b.href} lead={b.posts[0]} items={b.posts.slice(1, 4)} />
+            ))}
           </div>
-          <QuoteCards initial={hero} />
-        </Container>
-      </section>
-
-      <Container className="grid gap-8 py-8 lg:grid-cols-[1fr_360px]">
-        <div className="min-w-0 space-y-10">
-          <section>
-            <SectionHeader title="Öne Çıkanlar" />
-            <div className="grid gap-3 sm:grid-cols-3">
-              {FEATURES.map((f) => (
-                <Link key={f.href} href={f.href} className="group rounded-xl border border-border bg-surface p-4 transition hover:border-accent/50">
-                  <span className="block font-bold group-hover:text-accent">{f.title}</span>
-                  <span className="mt-1 block text-sm text-muted">{f.desc}</span>
-                </Link>
-              ))}
-            </div>
-          </section>
-
-          <section>
-            <SectionHeader title="Son Haberler" href="/haberler" />
-            <div className="grid gap-4 md:grid-cols-2">
-              {news.slice(0, 2).map((p) => (
-                <PostCard key={p.slug} post={p} />
-              ))}
-            </div>
-            {news.length > 2 && (
-              <Card className="mt-4 px-4">
-                <ul>
-                  {news.slice(2).map((p) => (
-                    <PostListItem key={p.slug} post={p} />
-                  ))}
-                </ul>
-              </Card>
-            )}
-          </section>
-
-          {bulletin && (
-            <section>
-              <SectionHeader title="Günlük Finans Bülteni" href="/bulten" />
-              <Link href={bulletin.url} className="group block rounded-xl border border-accent/30 bg-accent-soft p-5">
-                <span className="text-xs font-semibold uppercase tracking-wide text-accent">
-                  {formatDate(bulletin.date, { day: "numeric", month: "long", year: "numeric" })}
-                </span>
-                <span className="mt-1 block text-xl font-bold group-hover:underline">{bulletin.title}</span>
-                <span className="mt-2 block text-sm text-muted">{bulletin.description}</span>
-              </Link>
-            </section>
-          )}
-
-          <section className="grid gap-6 md:grid-cols-2">
-            <Card>
-              <div className="px-4 pt-4">
-                <SectionHeader title="En Çok Yükselenler" href="/piyasalar/borsa" />
-              </div>
-              <QuoteTable initial={gainers} columns={["name", "price", "changePct"]} showCode dense live={false} />
-            </Card>
-            <Card>
-              <div className="px-4 pt-4">
-                <SectionHeader title="En Çok Düşenler" href="/piyasalar/borsa" />
-              </div>
-              <QuoteTable initial={losers} columns={["name", "price", "changePct"]} showCode dense live={false} />
-            </Card>
-          </section>
-
-          <section>
-            <SectionHeader title="Analizler" href="/analiz" />
-            <div className="grid gap-4 md:grid-cols-3">
-              {analyses.map((p) => (
-                <PostCard key={p.slug} post={p} compact />
-              ))}
-            </div>
-          </section>
-
-          <section>
-            <SectionHeader title="Paranın İzinde" href="/blog" />
-            <div className="grid gap-4 md:grid-cols-3">
-              {latest.filter((p) => p.collection === "blog").slice(0, 3).map((p) => (
-                <PostCard key={p.slug} post={p} compact />
-              ))}
-            </div>
-          </section>
-        </div>
-
-        <aside className="space-y-6">
-          <Card>
-            <div className="px-4 pt-4">
-              <SectionHeader title="Döviz ve Emtia" href="/piyasalar/doviz" />
-            </div>
-            <QuoteTable initial={fx} columns={["name", "price", "changePct"]} dense />
-          </Card>
-
-          <Card>
-            <div className="px-4 pt-4">
-              <SectionHeader title="Kripto" href="/piyasalar/kripto" />
-            </div>
-            <ul className="px-4 pb-2">
-              {crypto.slice(0, 6).map((c) => (
-                <li key={c.id} className="border-b border-border last:border-0">
-                  <Link href={`/piyasalar/kripto/${c.symbol}`} className="flex items-center justify-between gap-2 py-2.5 text-sm hover:text-accent">
-                    <span>
-                      <span className="font-semibold">{c.symbol}</span>
-                      <span className="ml-2 text-xs text-muted">{c.name}</span>
-                    </span>
-                    <span className="flex items-center gap-2">
-                      <span className="num font-medium">${formatNumber(c.priceUsd)}</span>
-                      <ChangeBadge value={c.changePct24h} />
-                    </span>
-                  </Link>
+          <aside className="min-w-0 flex-[1_1_320px] rounded-2xl bg-surface p-5">
+            <h2 className="mb-1 text-xl font-extrabold">Öne çıkanlar</h2>
+            <ol>
+              {HIGHLIGHTS.map(([href, label], i) => (
+                <li key={href} className="grid grid-cols-[38px_1fr] border-b border-border py-3 last:border-0">
+                  <b className="text-2xl text-accent">{i + 1}</b>
+                  <Link href={href} className="text-[15px] font-bold hover:underline">{label}</Link>
                 </li>
               ))}
-            </ul>
-          </Card>
+            </ol>
+          </aside>
+        </div>
+      </Container>
 
-          <Card className="overflow-hidden">
-            <div className="px-4 pt-4">
-              <SectionHeader title="Ekonomik Takvim" href="/ekonomik-takvim" linkLabel="Takvimi aç" />
-            </div>
-            <EconomicCalendar events={calendar} countries={COUNTRIES} today={today} compact />
-          </Card>
+      <NavyBand>
+        <SectionTitle title="Piyasa ekranı" href="/piyasalar" linkLabel="Tüm piyasalar" light />
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <MarketBoard title="Döviz" rows={fxRows} href="/piyasalar/doviz" />
+          <MarketBoard title="Altın" rows={goldRows} href="/piyasalar/altin" />
+          <MarketBoard title="Kripto" rows={cryptoRows} href="/piyasalar/kripto" />
+          <MarketBoard title="Pariteler ve gümüş" rows={parityRows} href="/piyasalar/doviz" />
+        </div>
+        <p className="mt-3 text-xs text-navy-muted">Fiyatlar gecikmeli olabilir. Altın fiyatları işçilik hariç teorik değerdir.</p>
+      </NavyBand>
 
-          <InvestorProfile />
+      <Container className="pt-10">
+        <section aria-label="Güncel resmi oranlar">
+          <SectionTitle title="Güncel resmi oranlar" href="/resmi-oranlar" linkLabel="Tüm oranlar" />
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {cards.map((c) => (
+              <Link key={c.key} href={c.href} className="group block rounded-2xl border-t-4 border-accent bg-surface p-5">
+                <span className="text-xs font-bold text-muted">{c.source.ad}</span>
+                <span className="num my-1 block text-[40px] font-extrabold leading-tight tracking-[-1px]">{c.value}</span>
+                <span className="block text-[15px] font-bold">{c.title}</span>
+                <span className="mt-2.5 block text-sm font-bold text-accent group-hover:underline">Hesapla →</span>
+              </Link>
+            ))}
+          </div>
+        </section>
 
-          <Card className="p-4">
-            <h2 className="mb-2 font-bold">Hızlı Araçlar</h2>
-            <div className="grid grid-cols-2 gap-2 text-sm">
-              {[
-                ["/araclar/kredi-hesaplama", "Kredi Hesaplama"],
-                ["/araclar/doviz-cevirici", "Döviz Çevirici"],
-                ["/araclar/altin-cevirici", "Altın Çevirici"],
-                ["/araclar/kripto-cevirici", "Kripto Çevirici"],
-                ["/araclar/capraz-kur", "Çapraz Kur"],
-                ["/araclar/mevduat-hesaplama", "Mevduat Getirisi"],
-              ].map(([href, label]) => (
-                <Link key={href} href={href} className="rounded-lg border border-border px-3 py-2 text-center font-medium text-muted hover:border-accent hover:text-fg">
-                  {label}
+        {bilanco.length > 0 && (
+          <section aria-label="Bilanço analizleri" className="mt-10">
+            <SectionTitle title="Bilanço analizleri" href="/analiz?tur=bilanco" linkLabel="Tüm analizler" />
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {bilanco.map((p) => (
+                <Link key={p.url} href={p.url} className="group block rounded-2xl bg-surface p-5">
+                  <span className="inline-block rounded-lg bg-navy px-2.5 py-1.5 text-sm font-extrabold text-navy-fg">{p.tags.find((t) => /^[A-ZÇĞİÖŞÜ]{4,6}$/.test(t)) ?? "BİLANÇO"}</span>
+                  <span className="mt-3 block text-[17px] font-extrabold leading-snug group-hover:underline">{p.title}</span>
+                  <span className="mt-1 block text-sm text-muted">{p.description}</span>
                 </Link>
               ))}
             </div>
-          </Card>
-        </aside>
+          </section>
+        )}
+      </Container>
+
+      {dosya.length > 0 && (
+        <section aria-label="Özel dosya" className="mt-10 bg-accent-soft">
+          <Container className="flex flex-wrap items-start gap-7 py-8">
+            <div className="flex-[1_1_320px]">
+              <span className="text-xs font-extrabold text-accent">ÖZEL DOSYA</span>
+              <h2 className="mt-1.5 text-[32px] font-extrabold leading-tight">Fon krizi: tasfiye, ödemeler ve yatırımcı hakları</h2>
+              <Link href="/haberler?etiket=fon-krizi" className="mt-4 inline-block rounded-[10px] bg-accent px-4 py-3 text-sm font-extrabold text-accent-fg">Dosyayı aç</Link>
+            </div>
+            <ol className="flex-[999_1_560px]">
+              {dosya.map((p) => (
+                <li key={p.url} className="grid grid-cols-[90px_1fr] gap-3 border-b border-accent/20 py-3">
+                  <b className="text-sm text-accent">{new Intl.DateTimeFormat("tr-TR", { day: "numeric", month: "short" }).format(new Date(p.date))}</b>
+                  <Link href={p.url} className="font-bold hover:underline">{p.title}</Link>
+                </li>
+              ))}
+            </ol>
+          </Container>
+        </section>
+      )}
+
+      <Container className="pt-10">
+        <section aria-label="Hesaplama araçları">
+          <SectionTitle title="Hesaplama araçları" href="/araclar" linkLabel="Tüm araçlar" />
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {TOOLS.map((t) => (
+              <Link key={t.href} href={t.href} className="group block rounded-[14px] bg-surface p-4">
+                <b className="block text-base group-hover:underline">{t.label}</b>
+                <span className="text-[13px] text-muted">{t.description}</span>
+              </Link>
+            ))}
+          </div>
+        </section>
+
+        <div className="mt-10 grid gap-5 lg:grid-cols-2">
+          {showCalendar && upcoming.length > 0 && (
+            <section aria-label="Ekonomik takvim" className="overflow-hidden rounded-2xl bg-surface">
+              <div className="px-5 pt-5">
+                <SectionTitle title="Bu haftanın takvimi" href="/ekonomik-takvim" linkLabel="Takvimi aç" />
+              </div>
+              <EconomicCalendar events={upcoming} countries={COUNTRIES} today={today} compact />
+            </section>
+          )}
+          {cryptoNews.length > 0 && (
+            <section aria-label="Kripto" className="rounded-2xl bg-surface p-5">
+              <SectionTitle title="Kripto" href="/haberler/kategori/kripto" />
+              {cryptoNews.map((p) => (
+                <Link key={p.url} href={p.url} className="group grid grid-cols-[84px_1fr] items-center gap-3 border-t border-border py-2.5">
+                  <Thumb post={p} className="h-14 rounded-lg" />
+                  <b className="text-[15px] leading-snug group-hover:underline">{p.title}</b>
+                </Link>
+              ))}
+            </section>
+          )}
+        </div>
+
+        {featuredGuide && (
+          <section aria-label="Rehberler" className="mt-10">
+            <SectionTitle title="Rehberler" href="/blog" linkLabel="Tüm rehberler" />
+            <div className="flex flex-wrap gap-5">
+              <Link href={featuredGuide.url} className="group flex min-h-[300px] flex-[1_1_380px] flex-col justify-end rounded-2xl bg-navy p-7 text-navy-fg">
+                <span className="text-xs font-extrabold text-[#FF8A94]">REHBER</span>
+                <span className="mt-2 text-[28px] font-extrabold leading-tight group-hover:underline">{featuredGuide.title}</span>
+                <span className="mt-2.5 text-[15px] text-navy-muted">{featuredGuide.description}</span>
+              </Link>
+              <div className="grid flex-[999_1_560px] gap-3 sm:grid-cols-2">
+                {moreGuides.map((p) => (
+                  <GuideCard key={p.url} post={p} />
+                ))}
+              </div>
+            </div>
+          </section>
+        )}
+
+        <section aria-label="Bülten" className="mt-10">
+          <NewsletterForm />
+        </section>
       </Container>
     </>
   );

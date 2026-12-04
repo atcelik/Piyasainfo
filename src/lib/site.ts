@@ -3,7 +3,8 @@ export const SITE = {
   shortName: "PiyasaInfo",
   url: (process.env.NEXT_PUBLIC_SITE_URL || "https://piyasainfo.com").replace(/\/$/, ""),
   description:
-    "Döviz, altın, borsa ve kripto para piyasalarından canlı veriler, finans haberleri, analizler ve ücretsiz finans araçları.",
+    "Döviz, altın ve kripto para piyasalarından güncel veriler, resmi oranlar, finans haberleri, rehberler ve ücretsiz hesaplama araçları.",
+  tagline: "Paranın gündemi",
   locale: "tr_TR",
   email: "iletisim@piyasainfo.com",
 };
@@ -11,91 +12,111 @@ export const SITE = {
 export type NavItem = { label: string; href: string; description?: string };
 export type NavGroup = { label: string; href: string; items: NavItem[] };
 
+export const TOOLS: NavItem[] = [
+  { label: "Kira artışı hesaplama", href: "/araclar/kira-artis-hesaplama", description: "Yasal üst sınıra göre yeni kira" },
+  { label: "Kredi hesaplama", href: "/araclar/kredi-hesaplama", description: "KKDF ve BSMV dahil ödeme planı" },
+  { label: "Kredi kartı asgari ödeme", href: "/araclar/kredi-karti-hesaplama", description: "Limite göre oran ve azami faiz" },
+  { label: "Mevduat getirisi", href: "/araclar/mevduat-hesaplama", description: "Stopaj sonrası net getiri" },
+  { label: "Döviz çevirici", href: "/araclar/doviz-cevirici", description: "Güncel kurlarla" },
+  { label: "Altın çevirici", href: "/araclar/altin-cevirici", description: "Gram, çeyrek, tam, cumhuriyet" },
+  { label: "Kripto çevirici", href: "/araclar/kripto-cevirici", description: "TL ve dolar karşılığı" },
+  { label: "Çapraz kur", href: "/araclar/capraz-kur", description: "Para birimleri arası tablo" },
+];
+
 export const NAV: NavGroup[] = [
   {
-    label: "Piyasalar",
-    href: "/piyasalar",
-    items: [
-      { label: "Canlı Borsa", href: "/piyasalar/borsa", description: "BIST 100 ve BIST 30 hisseleri" },
-      { label: "Döviz Kurları", href: "/piyasalar/doviz", description: "Canlı kurlar ve TCMB tablosu" },
-      { label: "Altın Fiyatları", href: "/piyasalar/altin", description: "Gram, çeyrek, cumhuriyet ve ons" },
-      { label: "Kripto Paralar", href: "/piyasalar/kripto", description: "Bitcoin, Ethereum ve diğerleri" },
-      { label: "Endeksler", href: "/piyasalar/endeksler", description: "Dünya borsa endeksleri" },
-      { label: "Emtia", href: "/piyasalar/emtia", description: "Petrol, gümüş, bakır ve tarım" },
-    ],
-  },
-  {
-    label: "Haberler",
+    label: "Gündem",
     href: "/haberler",
     items: [
-      { label: "Tüm Haberler", href: "/haberler" },
-      { label: "Piyasalar", href: "/haberler/kategori/piyasalar" },
+      { label: "Tüm haberler", href: "/haberler" },
       { label: "Ekonomi", href: "/haberler/kategori/ekonomi" },
-      { label: "Borsa", href: "/haberler/kategori/borsa" },
-      { label: "Kripto", href: "/haberler/kategori/kripto" },
-      { label: "Finans Bülteni", href: "/bulten" },
+      { label: "Piyasalar", href: "/haberler/kategori/piyasalar" },
+      { label: "Finans bülteni", href: "/bulten" },
     ],
   },
   {
-    label: "Analiz",
-    href: "/analiz",
+    label: "Borsa",
+    href: "/haberler/kategori/borsa",
     items: [
-      { label: "Tüm Analizler", href: "/analiz" },
-      { label: "Hisse Teknik Görünüm", href: "/analiz?tur=teknik" },
-      { label: "Bilanço Analizleri", href: "/analiz?tur=bilanco" },
-      { label: "Forex Bülteni", href: "/bulten?tur=forex" },
+      { label: "Borsa haberleri", href: "/haberler/kategori/borsa" },
+      { label: "Bilanço analizleri", href: "/analiz?tur=bilanco" },
+      { label: "Borsa rehberleri", href: "/blog?etiket=borsa" },
     ],
   },
   {
-    label: "Araçlar",
-    href: "/araclar",
+    label: "Döviz",
+    href: "/piyasalar/doviz",
     items: [
-      { label: "Kredi Hesaplama", href: "/araclar/kredi-hesaplama" },
-      { label: "Döviz Çevirici", href: "/araclar/doviz-cevirici" },
-      { label: "Altın Çevirici", href: "/araclar/altin-cevirici" },
-      { label: "Kripto Çevirici", href: "/araclar/kripto-cevirici" },
-      { label: "Çapraz Kur", href: "/araclar/capraz-kur" },
-      { label: "Mevduat Getirisi", href: "/araclar/mevduat-hesaplama" },
+      { label: "Döviz kurları", href: "/piyasalar/doviz", description: "Güncel kurlar ve TCMB tablosu" },
+      { label: "Döviz çevirici", href: "/araclar/doviz-cevirici" },
+      { label: "Çapraz kur", href: "/araclar/capraz-kur" },
     ],
   },
   {
-    label: "Takvim",
-    href: "/ekonomik-takvim",
+    label: "Altın",
+    href: "/piyasalar/altin",
+    items: [
+      { label: "Altın fiyatları", href: "/piyasalar/altin", description: "Gram, çeyrek, cumhuriyet ve ons" },
+      { label: "Altın çevirici", href: "/araclar/altin-cevirici" },
+    ],
+  },
+  {
+    label: "Kripto",
+    href: "/piyasalar/kripto",
+    items: [
+      { label: "Kripto paralar", href: "/piyasalar/kripto", description: "Bitcoin, Ethereum ve diğerleri" },
+      { label: "Kripto haberleri", href: "/haberler/kategori/kripto" },
+      { label: "Kripto çevirici", href: "/araclar/kripto-cevirici" },
+    ],
+  },
+  {
+    label: "Resmi oranlar",
+    href: "/resmi-oranlar",
     items: [],
   },
   {
-    label: "Blog",
+    label: "Rehber",
     href: "/blog",
-    items: [],
+    items: [
+      { label: "Tüm rehberler", href: "/blog" },
+      { label: "Analizler", href: "/analiz" },
+      { label: "Ekonomik takvim", href: "/ekonomik-takvim" },
+    ],
   },
 ];
 
 export const FOOTER_LINKS: { title: string; links: NavItem[] }[] = [
   {
     title: "Piyasalar",
-    links: NAV[0].items,
+    links: [
+      { label: "Döviz kurları", href: "/piyasalar/doviz" },
+      { label: "Altın fiyatları", href: "/piyasalar/altin" },
+      { label: "Kripto paralar", href: "/piyasalar/kripto" },
+      { label: "Resmi oranlar", href: "/resmi-oranlar" },
+      { label: "Ekonomik takvim", href: "/ekonomik-takvim" },
+    ],
   },
   {
     title: "İçerik",
     links: [
       { label: "Haberler", href: "/haberler" },
-      { label: "Finans Bülteni", href: "/bulten" },
-      { label: "Analizler", href: "/analiz" },
-      { label: "Blog", href: "/blog" },
-      { label: "Ekonomik Takvim", href: "/ekonomik-takvim" },
+      { label: "Bilanço analizleri", href: "/analiz?tur=bilanco" },
+      { label: "Rehberler", href: "/blog" },
+      { label: "Finans bülteni", href: "/bulten" },
     ],
   },
   {
     title: "Araçlar",
-    links: NAV[3].items,
+    links: TOOLS.slice(0, 5).map(({ label, href }) => ({ label, href })).concat([{ label: "Tüm araçlar", href: "/araclar" }]),
   },
   {
     title: "Kurumsal",
     links: [
       { label: "Hakkımızda", href: "/hakkimizda" },
+      { label: "Yayın ilkeleri", href: "/yayin-ilkeleri" },
       { label: "İletişim", href: "/iletisim" },
-      { label: "Yasal Uyarı", href: "/yasal-uyari" },
-      { label: "Gizlilik Politikası", href: "/gizlilik" },
+      { label: "Yasal uyarı", href: "/yasal-uyari" },
+      { label: "Gizlilik politikası", href: "/gizlilik" },
     ],
   },
 ];

@@ -4,18 +4,22 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --bg: #f6f7f9;
+  --bg: #f2f4f7;
   --surface: #ffffff;
-  --surface-2: #f1f3f6;
-  --border: #e3e6eb;
-  --fg: #0f172a;
-  --muted: #5b6577;
-  --accent: #0b6bcb;
+  --surface-2: #f2f4f7;
+  --border: #e4e7ec;
+  --fg: #0b1220;
+  --muted: #667085;
+  --accent: #e11d2e;
   --accent-fg: #ffffff;
-  --accent-soft: #e6f0fb;
+  --accent-soft: #fdecee;
+  --navy: #0a1f44;
+  --navy-deep: #061430;
+  --navy-fg: #ffffff;
+  --navy-muted: #8fa3c7;
   --up: #0a8f4e;
   --up-soft: #e3f5ec;
-  --down: #d12c2c;
+  --down: #c62828;
   --down-soft: #fbe7e7;
   --warn: #b7791f;
   --chart-grid: #e8ebf0;
@@ -23,18 +27,22 @@
 }
 
 .dark {
-  --bg: #0b0f17;
-  --surface: #111723;
-  --surface-2: #172031;
-  --border: #222c3d;
+  --bg: #070d1a;
+  --surface: #0f1729;
+  --surface-2: #16203a;
+  --border: #22304d;
   --fg: #e6eaf2;
-  --muted: #8e99ad;
-  --accent: #4ea1ff;
-  --accent-fg: #06101f;
-  --accent-soft: #12243d;
+  --muted: #94a3c0;
+  --accent: #ff4d5a;
+  --accent-fg: #ffffff;
+  --accent-soft: #3a1219;
+  --navy: #0a1430;
+  --navy-deep: #050a18;
+  --navy-fg: #ffffff;
+  --navy-muted: #8fa3c7;
   --up: #22c37a;
   --up-soft: #0f2a1f;
-  --down: #ff5c5c;
+  --down: #ff6b6b;
   --down-soft: #331617;
   --warn: #e0a840;
   --chart-grid: #1c2534;
@@ -56,7 +64,11 @@
   --color-down: var(--down);
   --color-down-soft: var(--down-soft);
   --color-warn: var(--warn);
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --color-navy: var(--navy);
+  --color-navy-deep: var(--navy-deep);
+  --color-navy-fg: var(--navy-fg);
+  --color-navy-muted: var(--navy-muted);
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-mono: var(--font-mono-face), ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 

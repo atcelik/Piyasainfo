@@ -5,6 +5,7 @@ date: 2026-12-01T07:30
 author: Piyasa Info Analiz
 type: forex
 sample: true
+draft: true
 tags: [bülten, forex, parite]
 ---
 

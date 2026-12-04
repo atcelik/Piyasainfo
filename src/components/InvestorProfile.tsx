@@ -50,7 +50,7 @@ const QUESTIONS: { q: string; options: { label: string; score: number }[] }[] = 
 const PROFILES = [
   { max: 3, name: "Temkinli", desc: "Anaparanın korunması öncelikli. Mevduat, kısa vadeli fonlar ve altın gibi düşük oynaklıklı araçlar profilinize daha yakın olabilir.", href: "/araclar/mevduat-hesaplama" },
   { max: 7, name: "Dengeli", desc: "Getiri ile risk arasında denge arıyorsunuz. Farklı varlık sınıflarına yayılmış bir portföy profilinize daha yakın olabilir.", href: "/blog/reel-getiri-nedir" },
-  { max: 10, name: "Atak", desc: "Uzun vadede yüksek getiri için oynaklığı kabul ediyorsunuz. Hisse senetleri ve büyüme odaklı araçlar profilinize daha yakın olabilir.", href: "/piyasalar/borsa" },
+  { max: 10, name: "Atak", desc: "Uzun vadede yüksek getiri için oynaklığı kabul ediyorsunuz. Hisse senetleri ve büyüme odaklı araçlar profilinize daha yakın olabilir.", href: "/blog/bist-100-endeksi-nedir" },
 ];
 
 export function InvestorProfile() {

@@ -1,0 +1,72 @@
+{
+  "_aciklama": "Hesaplama araçlarının kullandığı resmi oranlar. Her kayıt geçerlilik tarihiyle tutulur; yeni oran açıklandığında listenin başına yeni bir kayıt eklenir, eskiler silinmez. Kontrol edilmemiş bir değer eklemeyin.",
+  "kontrol": "2026-12-04",
+  "kira": {
+    "baslik": "Kira artış üst sınırı",
+    "aciklama": "Konut ve çatılı işyeri kiralarında yenileme döneminde uygulanabilecek en yüksek artış: TÜİK'in açıkladığı TÜFE'nin on iki aylık ortalamalara göre değişim oranı.",
+    "kaynak": { "ad": "TÜİK", "url": "https://data.tuik.gov.tr" },
+    "aylar": [
+      { "ay": "2026-12", "oran": null, "not": "3 Aralık 2026'da açıklanan kasım verisiyle belirlendi; değer girilmeli" },
+      { "ay": "2026-11", "oran": 31.23 },
+      { "ay": "2026-08", "oran": 31.90 },
+      { "ay": "2026-07", "oran": 32.03 },
+      { "ay": "2026-06", "oran": 32.24 },
+      { "ay": "2026-05", "oran": 32.61 },
+      { "ay": "2026-01", "oran": 34.88 },
+      { "ay": "2025-12", "oran": 35.91 }
+    ]
+  },
+  "kartAsgariOdeme": {
+    "baslik": "Kredi kartı asgari ödeme oranı",
+    "dayanak": "BDDK, 19.11.2026 tarihli ve 11605 sayılı Kurul Kararı",
+    "kaynak": { "ad": "BDDK", "url": "https://www.bddk.org.tr" },
+    "gecerlilik": "2026-11-20",
+    "kademeler": [
+      { "limitEnFazla": 100000, "oran": 20 },
+      { "limitEnFazla": 200000, "oran": 30 },
+      { "limitEnFazla": null, "oran": 40 }
+    ]
+  },
+  "kartFaiz": {
+    "baslik": "Kredi kartı azami faiz oranları (TL, aylık)",
+    "dayanak": "TCMB, Kredi Kartı İşlemlerinde Uygulanacak Azami Faiz Oranları Hakkında Tebliğ (2020/16)",
+    "kaynak": { "ad": "TCMB", "url": "https://tcmb.gov.tr/wps/wcm/connect/TR/TCMB+TR/Main+Menu/Istatistikler/Bankacilik+Verileri/Kredi_Karti_Islemlerinde_Uygulanacak_Azami_Faiz_Oranlari" },
+    "gecerlilik": "2026-12-01",
+    "referans": 2.94,
+    "oncekiReferans": 3.11,
+    "kademeler": [
+      { "borcEnFazla": 30000, "akdi": 3.08, "gecikme": 3.38, "oncekiAkdi": 3.25 },
+      { "borcEnFazla": 180000, "akdi": 3.58, "gecikme": 3.88, "oncekiAkdi": 3.75 },
+      { "borcEnFazla": null, "akdi": 4.08, "gecikme": 4.38, "oncekiAkdi": 4.25 }
+    ],
+    "nakitAvansAkdi": 4.08
+  },
+  "mevduatStopaji": {
+    "baslik": "TL vadeli mevduat stopaj oranları",
+    "dayanak": "GVK geçici 67. madde uyarınca Cumhurbaşkanı Kararı (9.7.2025 itibarıyla açılan veya yenilenen hesaplar)",
+    "kaynak": { "ad": "Resmî Gazete", "url": "https://www.resmigazete.gov.tr" },
+    "gecerlilik": "2025-07-09",
+    "kademeler": [
+      { "vadeGunEnFazla": 182, "oran": 17.5, "etiket": "6 aya kadar" },
+      { "vadeGunEnFazla": 365, "oran": 15, "etiket": "1 yıla kadar" },
+      { "vadeGunEnFazla": null, "oran": 10, "etiket": "1 yıldan uzun" }
+    ]
+  },
+  "krediVergi": {
+    "baslik": "Tüketici kredilerinde KKDF ve BSMV",
+    "aciklama": "Oranlar faiz tutarı üzerinden uygulanır. Konut kredilerinde KKDF ve BSMV alınmaz.",
+    "kaynak": { "ad": "Hazine ve Maliye Bakanlığı", "url": "https://www.hmb.gov.tr" },
+    "turler": {
+      "ihtiyac": { "kkdf": 15, "bsmv": 15 },
+      "tasit": { "kkdf": 15, "bsmv": 15 },
+      "konut": { "kkdf": 0, "bsmv": 0 }
+    }
+  },
+  "asgariUcret": {
+    "baslik": "Asgari ücret (2026)",
+    "kaynak": { "ad": "Çalışma ve Sosyal Güvenlik Bakanlığı", "url": "https://www.csgb.gov.tr" },
+    "gecerlilik": "2026-01-01",
+    "net": 28075.5,
+    "brut": 33030
+  }
+}

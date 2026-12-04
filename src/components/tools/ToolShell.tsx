@@ -1,18 +1,23 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { NAV } from "@/lib/site";
+import { TOOLS } from "@/lib/site";
 import { Card, Container, PageHeader } from "../ui";
 
 export type Faq = { q: string; a: string };
 
-export function ToolShell({ title, description, children, faqs = [], about }: { title: string; description: string; children: ReactNode; faqs?: Faq[]; about?: ReactNode }) {
-  const tools = NAV.find((n) => n.href === "/araclar")!.items;
+export function ToolShell({ title, description, children, faqs = [], about, checked }: { title: string; description: string; children: ReactNode; faqs?: Faq[]; about?: ReactNode; checked?: string }) {
+  const tools = TOOLS;
   return (
     <>
       <PageHeader title={title} description={description} crumbs={[{ label: "Araçlar", href: "/araclar" }, { label: title }]} />
       <Container className="grid gap-6 py-8 lg:grid-cols-[1fr_260px]">
         <div className="space-y-6">
           <Card className="p-5 sm:p-6">{children}</Card>
+          {checked && (
+            <p className="-mt-3 text-xs text-muted">
+              Oranlar son kontrol: {checked}. Sonuçlar bilgilendirme amaçlıdır; bankanızın sözleşmesi, kira sözleşmesi veya resmi bordro bağlayıcıdır.
+            </p>
+          )}
           {about && <Card className="prose-content p-5 text-[0.95rem] sm:p-6">{about}</Card>}
           {faqs.length > 0 && (
             <Card className="p-5 sm:p-6">
