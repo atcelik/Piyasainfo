@@ -76,3 +76,12 @@ test("stopaj ve kira", () => {
   assert.equal(stopajOrani(400, t), 10);
   assert.deepEqual(yeniKira(20000, 31.23), { yeni: 26246, artis: 6246 });
 });
+
+test("emekli zammı: temmuz–kasım 2026 birikimli farkı %9,49", async () => {
+  const { birikimliOran, zamliAylik } = await import("../src/lib/calc.ts");
+  const R = (await import("../content/resmi-oranlar.json", { with: { type: "json" } })).default as any;
+  const vals = R.enflasyon.aylar.filter((a: any) => a.oran != null).map((a: any) => a.oran);
+  assert.equal(Math.round(birikimliOran(vals) * 100) / 100, 9.49);
+  assert.deepEqual(zamliAylik(20000, 10), { yeni: 22000, artis: 2000 });
+  assert.equal(R.kira.aylar.find((a: any) => a.ay === "2026-12").oran, 31.13);
+});

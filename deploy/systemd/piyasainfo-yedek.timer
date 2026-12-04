@@ -1,0 +1,9 @@
+[Unit]
+Description=Piyasa Info günlük yedek (03:30)
+
+[Timer]
+OnCalendar=*-*-* 03:30:00 Europe/Istanbul
+Persistent=true
+
+[Install]
+WantedBy=timers.target

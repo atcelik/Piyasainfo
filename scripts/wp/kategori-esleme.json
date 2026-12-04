@@ -1,0 +1,17 @@
+{
+  "_aciklama": "WordPress kategorisi → sitedeki koleksiyon ve kategori. Kategori adları küçük harfle yazılır. Eşleşmeyen yazılar varsayılana gider.",
+  "varsayilan": { "koleksiyon": "haberler", "kategori": "ekonomi" },
+  "eslemeler": {
+    "borsa": { "koleksiyon": "haberler", "kategori": "borsa" },
+    "ekonomi": { "koleksiyon": "haberler", "kategori": "ekonomi" },
+    "kripto": { "koleksiyon": "haberler", "kategori": "kripto" },
+    "kripto para": { "koleksiyon": "haberler", "kategori": "kripto" },
+    "piyasalar": { "koleksiyon": "haberler", "kategori": "piyasalar" },
+    "bilanço": { "koleksiyon": "analizler", "kategori": "bilanco" },
+    "bilanço analizi": { "koleksiyon": "analizler", "kategori": "bilanco" },
+    "analiz": { "koleksiyon": "analizler" },
+    "rehber": { "koleksiyon": "blog" },
+    "blog": { "koleksiyon": "blog" },
+    "bülten": { "koleksiyon": "bultenler" }
+  }
+}

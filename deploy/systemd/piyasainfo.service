@@ -1,0 +1,27 @@
+[Unit]
+Description=Piyasa Info (Next.js)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=piyasainfo
+Group=piyasainfo
+WorkingDirectory=/srv/piyasainfo/current
+EnvironmentFile=/srv/piyasainfo/shared/.env
+Environment=NODE_ENV=production
+Environment=PORT=3000
+Environment=HOSTNAME=127.0.0.1
+ExecStart=/usr/bin/node node_modules/next/dist/bin/next start
+Restart=always
+RestartSec=3
+# Güvenlik sıkılaştırma
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+ReadWritePaths=/srv/piyasainfo/shared
+MemoryMax=4G
+
+[Install]
+WantedBy=multi-user.target

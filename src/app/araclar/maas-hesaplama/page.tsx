@@ -29,6 +29,7 @@ export default function Page() {
       ]}
       about={
         <>
+          <p>Ayrıntılı anlatım ve örnek: <a href="/blog/brutten-nete-maas-nasil-hesaplanir">Brütten nete maaş nasıl hesaplanır?</a></p>
           <h2>2026 ücret gelir vergisi dilimleri</h2>
           <table>
             <thead><tr><th>Yıllık kümülatif matrah</th><th>Oran</th></tr></thead>

@@ -1,0 +1,22 @@
+name: Yayına al
+on:
+  workflow_run:
+    workflows: [Kontrol]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+jobs:
+  deploy:
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Sunucuda güncelle
+        uses: appleboy/ssh-action@v1
+        with:
+          host: ${{ secrets.SUNUCU_IP }}
+          username: piyasainfo
+          key: ${{ secrets.SUNUCU_SSH_ANAHTARI }}
+          script: bash /srv/piyasainfo/repo/deploy/guncelle.sh ${{ github.event.workflow_run.head_sha || github.sha }}

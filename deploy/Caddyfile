@@ -1,0 +1,40 @@
+# /etc/caddy/Caddyfile
+# Cloudflare önde (turuncu bulut açık), SSL modu "Full (strict)".
+# Sertifika: Cloudflare Origin Certificate → /etc/caddy/origin.pem ve /etc/caddy/origin.key
+
+www.piyasainfo.com {
+	tls /etc/caddy/origin.pem /etc/caddy/origin.key
+	redir https://piyasainfo.com{uri} permanent
+}
+
+piyasainfo.com {
+	tls /etc/caddy/origin.pem /etc/caddy/origin.key
+	encode zstd gzip
+
+	# Veri toplayıcı yalnızca sunucunun içinden çağrılır
+	@toplayici path /api/toplayici*
+	respond @toplayici 404
+
+	# Değişmeyen derleme dosyaları
+	@static path /_next/static/*
+	header @static Cache-Control "public, max-age=31536000, immutable"
+
+	@uploads path /uploads/*
+	header @uploads Cache-Control "public, max-age=2592000"
+
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		-Server
+	}
+
+	reverse_proxy 127.0.0.1:3000 {
+		header_up X-Forwarded-For {http.request.header.CF-Connecting-IP}
+	}
+
+	log {
+		output file /var/log/caddy/piyasainfo.log {
+			roll_size 50mb
+			roll_keep 5
+		}
+	}
+}

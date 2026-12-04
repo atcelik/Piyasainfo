@@ -8,7 +8,9 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
-    "test": "node --experimental-strip-types --test tests/*.test.ts"
+    "test": "node --experimental-strip-types --test tests/*.test.ts",
+    "wp:envanter": "node --experimental-strip-types scripts/wp/envanter.ts",
+    "wp:aktar": "node --experimental-strip-types scripts/wp/aktar.ts"
   },
   "dependencies": {
     "marked": "^18.0.0",

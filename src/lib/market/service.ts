@@ -7,6 +7,7 @@ import { ALL_INSTRUMENTS, COMMODITIES, CRYPTO_MAJORS, FX, GRAMS_PER_OUNCE, getIn
 import { binanceTickers, coingeckoMarkets, tcmbToday, yahooChart, yahooMany } from "./providers";
 import { combinePct, computeChange, downsample } from "./parsers";
 import { demoQuote, demoSeries, demoTcmb } from "./demo";
+import { MAX_AGE, fresh, quotesFromSnapshot, readSnapshot, writeSnapshot } from "./snapshot";
 
 export function isDemo(): boolean {
   return process.env.MARKET_DATA_MODE === "demo";
@@ -133,7 +134,8 @@ const quotesByKey = cache(async (key: string): Promise<Quote[]> => {
     .map((id) => getInstrument(id))
     .filter((x): x is Instrument => !!x);
   if (isDemo()) return insts.map(demoQuoteFor);
-  return liveQuotes(insts);
+  const fromSnap = quotesFromSnapshot(readSnapshot(), insts.map((i) => i.id));
+  return fromSnap ?? liveQuotes(insts);
 });
 
 /** Kimlik listesine göre fiyatlar. "GRAM" (gram altın) türetilmiş olarak eklenir. */
@@ -250,6 +252,8 @@ const TCMB_DEMO: { code: string; name: string; base: number; unit?: number }[] =
 
 export const getTcmb = cache(async (): Promise<TcmbTable | null> => {
   if (isDemo()) return demoTcmb(TCMB_DEMO);
+  const snap = readSnapshot();
+  if (snap?.tcmb && fresh(snap.tcmbAt, MAX_AGE.tcmb)) return snap.tcmb;
   return tcmbToday();
 });
 
@@ -294,6 +298,10 @@ export const getCrypto = cache(async (limit = 50): Promise<CryptoAsset[]> => {
     });
   }
 
+  const snap = readSnapshot();
+  if (snap?.crypto?.length && fresh(snap.cryptoAt, MAX_AGE.crypto)) {
+    return snap.crypto.slice(0, limit).map((c) => ({ ...c, priceTry: c.priceUsd != null && usdtry != null ? c.priceUsd * usdtry : null }));
+  }
   const markets = await coingeckoMarkets(limit);
   if (markets?.length) {
     return markets.map((m) => ({
@@ -366,6 +374,53 @@ export async function getGramChart(range: ChartRange): Promise<ChartData> {
   const [a, b] = await Promise.all([getChart(ons, range), getChart(usd, range)]);
   const points = alignMultiply(a.points, b.points, 1 / GRAMS_PER_OUNCE);
   return { id: "GRAM", range, points, prevClose: points[0]?.v ?? null, currency: "TRY", source: a.source };
+}
+
+// ---------------- Veri toplayıcı ----------------
+
+/** Tüm enstrümanları, kripto listesini ve TCMB tablosunu toplayıp anlık görüntüye yazar */
+export async function collectSnapshot(): Promise<{ quotes: number; priced: number; crypto: number; tcmb: boolean; ms: number }> {
+  const t0 = Date.now();
+  const prev = readSnapshot();
+  const insts = ALL_INSTRUMENTS.filter((i) => i.yahoo || i.category === "crypto");
+  const quotes = await liveQuotes(insts);
+  const priced = quotes.filter((q) => q.price != null).length;
+  // Kaynak hata verdiyse eski fiyatı koru (ama zamanını güncelleme)
+  const prevMap = new Map((prev?.quotes ?? []).map((q) => [q.id, q]));
+  const merged = quotes.map((q) => (q.price == null && prevMap.get(q.id)?.price != null ? prevMap.get(q.id)! : q));
+
+  const needCrypto = !fresh(prev?.cryptoAt, 2 * 60_000);
+  const markets = needCrypto ? await coingeckoMarkets(50) : null;
+  const crypto = markets?.length
+    ? markets.map((m) => ({
+        id: m.id,
+        symbol: m.symbol.toUpperCase(),
+        name: m.name,
+        image: m.image,
+        priceUsd: m.current_price,
+        priceTry: null,
+        changePct24h: m.price_change_percentage_24h,
+        marketCapUsd: m.market_cap,
+        volumeUsd: m.total_volume,
+        rank: m.market_cap_rank,
+        spark: m.sparkline_in_7d?.price ? downsample(m.sparkline_in_7d.price, 40) : undefined,
+      }))
+    : null;
+
+  const needTcmb = !fresh(prev?.tcmbAt, 30 * 60_000);
+  const tcmb = needTcmb ? await tcmbToday() : null;
+
+  const now = Date.now();
+  writeSnapshot({
+    at: now,
+    quotes: merged,
+    quotesAt: priced > 0 ? now : prev?.quotesAt ?? null,
+    crypto: crypto ?? prev?.crypto ?? null,
+    cryptoAt: crypto ? now : prev?.cryptoAt ?? null,
+    tcmb: tcmb ?? prev?.tcmb ?? null,
+    tcmbAt: tcmb ? now : prev?.tcmbAt ?? null,
+  });
+  return { quotes: quotes.length, priced, crypto: crypto?.length ?? 0, tcmb: !!tcmb, ms: Date.now() - t0 };
 }
 
 export function findInstrument(id: string): Instrument | undefined {

@@ -31,6 +31,7 @@ export default function Page() {
       ]}
       about={
         <>
+          <p>Ayrıntılı anlatım ve örnek: <a href="/blog/kidem-tazminati-nasil-hesaplanir">Kıdem tazminatı kimlere ödenir, nasıl hesaplanır?</a></p>
           <h2>Kıdem tazminatı tavanı</h2>
           <table>
             <thead><tr><th>Dönem</th><th>Yıllık tavan (brüt)</th></tr></thead>
@@ -57,6 +58,7 @@ export default function Page() {
               })}
             </tbody>
           </table>
+          <p>İhbar tazminatı için: <a href="/blog/ihbar-tazminati-nedir">İhbar tazminatı nedir, ne kadar ödenir?</a></p>
           <p>Dayanak: {ih.dayanak}. Hesaplama, her tam yıl için 30 günlük ücret ve artan süre için orantılı tutar esasına göre yapılır.</p>
         </>
       }

@@ -1,0 +1,6 @@
+[Unit]
+Description=Piyasa Info yedekleme
+
+[Service]
+Type=oneshot
+ExecStart=/srv/piyasainfo/current/deploy/yedek.sh

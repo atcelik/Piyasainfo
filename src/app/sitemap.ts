@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { SITE } from "@/lib/site";
 import { ALL_INSTRUMENTS } from "@/lib/market/instruments";
 import { COLLECTIONS, getPosts, type CollectionKey } from "@/lib/content";
+import { getAuthors } from "@/lib/authors";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
@@ -24,6 +25,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ["/araclar/kredi-hesaplama", 0.7, "monthly"],
     ["/araclar/maas-hesaplama", 0.9, "monthly"],
     ["/araclar/kidem-tazminati-hesaplama", 0.8, "monthly"],
+    ["/araclar/emekli-zammi-hesaplama", 0.9, "weekly"],
     ["/araclar/mevduat-hesaplama", 0.6, "monthly"],
     ["/araclar/doviz-cevirici", 0.7, "daily"],
     ["/araclar/altin-cevirici", 0.7, "daily"],
@@ -50,6 +52,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     for (const p of getPosts(key)) {
       entries.push({ url: `${SITE.url}${p.url}`, lastModified: new Date(p.updated ?? p.date), changeFrequency: "weekly", priority: 0.6 });
     }
+  }
+  for (const a of getAuthors()) {
+    if (!a.draft) entries.push({ url: `${SITE.url}${a.url}`, lastModified: now, changeFrequency: "monthly", priority: 0.4 });
   }
   return entries;
 }

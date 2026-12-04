@@ -169,3 +169,15 @@ export function yeniKira(kira: number, oranPct: number): { yeni: number; artis: 
   const artis = (kira * oranPct) / 100;
   return { yeni: kira + artis, artis };
 }
+
+/** Aylık yüzde değişimlerden birikimli yüzde değişim */
+export function birikimliOran(oranlar: number[]): number {
+  return (oranlar.reduce((x, o) => x * (1 + o / 100), 1) - 1) * 100;
+}
+
+/** Emekli aylığına zam: yeni aylık ve artış tutarı */
+export function zamliAylik(aylik: number, oranPct: number): { yeni: number; artis: number } | null {
+  if (!Number.isFinite(aylik) || aylik <= 0 || !Number.isFinite(oranPct)) return null;
+  const artis = Math.round(aylik * oranPct) / 100;
+  return { yeni: Math.round((aylik + artis) * 100) / 100, artis };
+}

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { authorByName } from "@/lib/authors";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { COLLECTIONS, facetLabel, getPost, getPosts, getRelated, paginate, renderMarkdown, type CollectionKey, type Post } from "@/lib/content";
@@ -160,6 +161,7 @@ export function PostPage({ collection, slug }: { collection: CollectionKey; slug
   const facetValue = post.category ?? post.type;
   const facetLink = facetValue && col.facet ? (collection === "haberler" ? `/haberler/kategori/${facetValue}` : `${col.basePath}?${col.facet.param}=${facetValue}`) : undefined;
 
+  const author = authorByName(post.author);
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": collection === "haberler" ? "NewsArticle" : collection === "blog" ? "BlogPosting" : "Article",
@@ -167,7 +169,9 @@ export function PostPage({ collection, slug }: { collection: CollectionKey; slug
     description: post.description,
     datePublished: post.date,
     dateModified: post.updated ?? post.date,
-    author: { "@type": "Person", name: post.author },
+    author: author
+      ? { "@type": "Person", name: author.name, url: `${SITE.url}${author.url}`, jobTitle: author.role || undefined, sameAs: author.sameAs.length ? author.sameAs : undefined }
+      : { "@type": "Organization", name: SITE.name, url: SITE.url },
     publisher: { "@type": "Organization", name: SITE.name, url: SITE.url },
     mainEntityOfPage: `${SITE.url}${post.url}`,
     inLanguage: "tr-TR",
@@ -188,7 +192,11 @@ export function PostPage({ collection, slug }: { collection: CollectionKey; slug
             <h1 className="mt-3 text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">{post.title}</h1>
             {post.description && <p className="mt-3 text-lg text-muted">{post.description}</p>}
             <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 border-b border-border pb-5 text-sm text-muted">
-              <span className="font-medium text-fg">{post.author}</span>
+              {author ? (
+                <Link href={author.url} className="font-medium text-fg hover:text-accent">{author.name}</Link>
+              ) : (
+                <span className="font-medium text-fg">{post.author}</span>
+              )}
               <span aria-hidden>·</span>
               <time dateTime={post.date}>{formatDate(post.date, { day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit" })}</time>
               {post.updated && (

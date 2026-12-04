@@ -11,8 +11,7 @@
     "aylar": [
       {
         "ay": "2026-12",
-        "oran": null,
-        "not": "3 Aralık 2026'da açıklanan kasım verisiyle belirlendi; değer girilmeli"
+        "oran": 31.13
       },
       {
         "ay": "2026-11",
@@ -263,5 +262,56 @@
         "hafta": 8
       }
     ]
+  },
+  "enflasyon": {
+    "baslik": "Aylık TÜFE değişimi",
+    "kaynak": {
+      "ad": "TÜİK",
+      "url": "https://data.tuik.gov.tr"
+    },
+    "aylar": [
+      {
+        "ay": "2026-07",
+        "oran": 1.78
+      },
+      {
+        "ay": "2026-08",
+        "oran": 1.84
+      },
+      {
+        "ay": "2026-09",
+        "oran": 1.84
+      },
+      {
+        "ay": "2026-10",
+        "oran": 2.58
+      },
+      {
+        "ay": "2026-11",
+        "oran": 1.11
+      },
+      {
+        "ay": "2026-12",
+        "oran": null
+      }
+    ]
+  },
+  "emekliZammi": {
+    "baslik": "SSK ve Bağ-Kur emekli aylığı artışı (Ocak 2027)",
+    "dayanak": "5510 sayılı Kanun md. 55: aylıklar ocak ve temmuz aylarında, önceki altı aylık TÜFE değişimi oranında artırılır",
+    "kaynak": {
+      "ad": "SGK",
+      "url": "https://www.sgk.gov.tr"
+    },
+    "donem": "2027-01",
+    "aylar": [
+      "2026-07",
+      "2026-08",
+      "2026-09",
+      "2026-10",
+      "2026-11",
+      "2026-12"
+    ],
+    "kesinOran": null
   }
 }

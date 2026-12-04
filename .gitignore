@@ -11,3 +11,7 @@ next-env.d.ts
 npm-debug.log*
 .vercel
 .preview/
+
+# WordPress taşıma çalışma dosyaları
+tasima/
+.data/

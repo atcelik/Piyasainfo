@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Container, PageHeader } from "@/components/ui";
+import Link from "next/link";
+import { getAuthors } from "@/lib/authors";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -9,6 +11,7 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
+  const authors = getAuthors();
   return (
     <>
       <PageHeader title="Hakkımızda" crumbs={[{ label: "Hakkımızda" }]} />
@@ -30,6 +33,19 @@ export default function Page() {
             <li>Hatalı bilgiyi fark ettiğimizde düzeltir ve güncelleme tarihini belirtiriz.</li>
             <li>İçeriklerimiz yatırım tavsiyesi niteliği taşımaz.</li>
           </ul>
+          {authors.length > 0 && (
+            <>
+              <h2 id="ekibimiz">Ekibimiz</h2>
+              <ul>
+                {authors.map((a) => (
+                  <li key={a.slug}>
+                    <Link href={a.url}>{a.name}</Link>
+                    {a.role ? `, ${a.role}` : ""}
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
           <h2>Veri kaynakları</h2>
           <p>
             Piyasa verileri; Türkiye Cumhuriyet Merkez Bankası, Yahoo Finance, Binance ve CoinGecko gibi kaynaklardan otomatik

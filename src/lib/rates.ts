@@ -42,7 +42,26 @@ export const RATES = data as unknown as {
   damgaVergisi: { baslik: string; dayanak: string; kaynak: Source; oranBinde: number };
   kidemTavani: { baslik: string; dayanak: string; kaynak: Source; donemler: KidemDonemi[] };
   ihbarSureleri: { baslik: string; dayanak: string; kaynak: Source; kademeler: IhbarKademe[] };
+  enflasyon: { baslik: string; kaynak: Source; aylar: { ay: string; oran: number | null }[] };
+  emekliZammi: { baslik: string; dayanak: string; kaynak: Source; donem: string; aylar: string[]; kesinOran: number | null };
 };
+
+export type EmekliDurum = {
+  donem: string;
+  aylar: { ay: string; label: string; oran: number | null }[];
+  bilinen: number; // açıklanan ay sayısı
+  birikimli: number; // açıklanan aylarla birikimli oran
+  kesin: number | null;
+};
+
+/** Emekli zammı için açıklanan aylar ve birikimli enflasyon farkı */
+export function emekliDurum(): EmekliDurum {
+  const ez = RATES.emekliZammi;
+  const aylar = ez.aylar.map((ay) => ({ ay, label: ayAdi(ay), oran: RATES.enflasyon.aylar.find((a) => a.ay === ay)?.oran ?? null }));
+  const bilinen = aylar.filter((a) => a.oran != null);
+  const birikimli = (bilinen.reduce((x, a) => x * (1 + (a.oran as number) / 100), 1) - 1) * 100;
+  return { donem: ez.donem, aylar, bilinen: bilinen.length, birikimli: Math.round(birikimli * 100) / 100, kesin: ez.kesinOran };
+}
 
 /** Maaş aracı için bordro parametreleri (işveren SGK oranı hariç) */
 export function payrollBase(): Omit<PayrollParams, "isverenSgk"> {

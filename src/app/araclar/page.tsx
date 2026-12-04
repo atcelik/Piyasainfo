@@ -15,6 +15,7 @@ const QUESTIONS: Record<string, string> = {
   "/araclar/kredi-karti-hesaplama": "Kart borcumda ne öderim?",
   "/araclar/maas-hesaplama": "Elime ne geçer?",
   "/araclar/kidem-tazminati-hesaplama": "Tazminatım ne kadar?",
+  "/araclar/emekli-zammi-hesaplama": "Aylığım ne kadar olacak?",
   "/araclar/mevduat-hesaplama": "Param mevduatta ne kazanır?",
   "/araclar/doviz-cevirici": "Dövizim kaç TL eder?",
   "/araclar/altin-cevirici": "Altınım ne kadar eder?",

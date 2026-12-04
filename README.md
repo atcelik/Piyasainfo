@@ -29,7 +29,7 @@ npm test                        # birim testleri (Node 22.6+)
 | Resmi oranlar | `/resmi-oranlar` (kira artışı, kart faizi, asgari ödeme, stopaj, KKDF/BSMV, asgari ücret) |
 | Detay + grafik | `/piyasalar/doviz/USDTRY`, `/piyasalar/kripto/BTC` … |
 | İçerik | `/haberler` (+ `/haberler/kategori/[kategori]`), `/bulten`, `/analiz`, `/blog` |
-| Araçlar | `/araclar/kira-artis-hesaplama`, `kredi-hesaplama`, `kredi-karti-hesaplama`, `maas-hesaplama`, `kidem-tazminati-hesaplama`, `mevduat-hesaplama`, `doviz-cevirici`, `altin-cevirici`, `kripto-cevirici`, `capraz-kur` |
+| Araçlar | `/araclar/kira-artis-hesaplama`, `kredi-hesaplama`, `kredi-karti-hesaplama`, `maas-hesaplama`, `kidem-tazminati-hesaplama`, `emekli-zammi-hesaplama`, `mevduat-hesaplama`, `doviz-cevirici`, `altin-cevirici`, `kripto-cevirici`, `capraz-kur` |
 | Diğer | `/ekonomik-takvim`, `/hakkimizda`, `/yayin-ilkeleri`, `/iletisim`, `/yasal-uyari`, `/gizlilik`, `sitemap.xml`, `robots.txt` |
 | API | `/api/quotes?ids=USDTRY,GRAM`, `/api/chart?id=USDTRY&range=1mo`, `/api/iletisim` ve `/api/bulten` (POST) |
 
@@ -125,3 +125,18 @@ tests/                   Birim testleri (node:test)
 - Fiyat tabloları ve şerit 30 saniyede bir `/api/quotes` ile yenilenir. Sekme arka plandayken istek atılmaz.
 - Kredi hesaplamada KKDF ve BSMV oranları düzenlenebilir alanlardır (varsayılan ihtiyaç/taşıt %15, konut %0). Mevzuat değiştiğinde `LoanCalculator.tsx` içindeki varsayılanları güncelleyin.
 - Analiz/reklam betiği eklenmedi. Eklenirse gizlilik politikası ve çerez onayı güncellenmelidir.
+
+
+## Veri toplayıcı
+
+Sunucuda bir zamanlayıcı her dakika `/api/toplayici` adresini `COLLECTOR_TOKEN` ile çağırır. Toplayıcı tüm fiyatları, kripto listesini ve TCMB tablosunu `.data/market.json` dosyasına yazar; sayfalar önce bu dosyayı okur, dosya yoksa veya eskiyse kaynaklara doğrudan gider. Ziyaretçi sayısı artsa da ücretsiz kaynaklara giden istek sayısı sabit kalır. Kaynak geçici olarak yanıt vermezse son bilinen fiyat korunur.
+
+## Yazarlar
+
+Yazar profilleri `content/yazarlar/` altındadır. `_ornek-yazar.md` şablonunu kopyalayın, doldurun ve `draft: true` satırını silin. Yazılardaki `author:` değeri profildeki `name` ile aynıysa imza `/yazar/<dosya-adi>` sayfasına bağlanır ve yapılandırılmış veriye (Person) eklenir.
+
+## Belgeler
+
+- [deploy/KURULUM.md](deploy/KURULUM.md): Oracle Cloud + Cloudflare kurulumu, otomatik yayına alma, yedekleme
+- [docs/TASIMA.md](docs/TASIMA.md): WordPress yazılarının taşınması ve yönlendirmeler
+- [docs/ORAN-GUNCELLEME.md](docs/ORAN-GUNCELLEME.md): Resmi oranların güncelleme takvimi

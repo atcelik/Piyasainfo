@@ -18,6 +18,7 @@ export const TOOLS: NavItem[] = [
   { label: "Kredi kartı asgari ödeme", href: "/araclar/kredi-karti-hesaplama", description: "Limite göre oran ve azami faiz" },
   { label: "Maaş hesaplama", href: "/araclar/maas-hesaplama", description: "Brütten nete, netten brüte bordro" },
   { label: "Kıdem ve ihbar tazminatı", href: "/araclar/kidem-tazminati-hesaplama", description: "2026 tavanıyla net tazminat" },
+  { label: "Emekli zammı hesaplama", href: "/araclar/emekli-zammi-hesaplama", description: "SSK ve Bağ-Kur ocak zammı" },
   { label: "Mevduat getirisi", href: "/araclar/mevduat-hesaplama", description: "Stopaj sonrası net getiri" },
   { label: "Döviz çevirici", href: "/araclar/doviz-cevirici", description: "Güncel kurlarla" },
   { label: "Altın çevirici", href: "/araclar/altin-cevirici", description: "Gram, çeyrek, tam, cumhuriyet" },
