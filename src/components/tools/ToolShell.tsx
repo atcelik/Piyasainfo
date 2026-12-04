@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { TOOLS } from "@/lib/site";
 import { Card, Container, PageHeader } from "../ui";
+import { AdSlot } from "../Ads";
 
 export type Faq = { q: string; a: string };
 
@@ -18,6 +19,7 @@ export function ToolShell({ title, description, children, faqs = [], about, chec
               Oranlar son kontrol: {checked}. Sonuçlar bilgilendirme amaçlıdır; bankanızın sözleşmesi, kira sözleşmesi veya resmi bordro bağlayıcıdır.
             </p>
           )}
+          <AdSlot placement="arac" />
           {about && <Card className="prose-content p-5 text-[0.95rem] sm:p-6">{about}</Card>}
           {faqs.length > 0 && (
             <Card className="p-5 sm:p-6">

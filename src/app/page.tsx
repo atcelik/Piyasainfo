@@ -7,6 +7,7 @@ import { TOOLS } from "@/lib/site";
 import { Container } from "@/components/ui";
 import { EconomicCalendar } from "@/components/EconomicCalendar";
 import { NewsletterForm } from "@/components/NewsletterForm";
+import { AdSlot } from "@/components/Ads";
 import { CAT_STYLE, CategoryBox, GuideCard, Hero, MarketBoard, NavyBand, SectionTitle, Thumb, type BoardRow } from "@/components/home";
 
 export const revalidate = 60;
@@ -117,6 +118,10 @@ export default async function HomePage() {
         </div>
         <p className="mt-3 text-xs text-navy-muted">Fiyatlar gecikmeli olabilir. Altın fiyatları işçilik hariç teorik değerdir.</p>
       </NavyBand>
+
+      <Container>
+        <AdSlot placement="anasayfa" />
+      </Container>
 
       <Container className="pt-10">
         <section aria-label="Güncel resmi oranlar">

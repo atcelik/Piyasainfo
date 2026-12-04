@@ -313,5 +313,142 @@
       "2026-12"
     ],
     "kesinOran": null
+  },
+  "kdv": {
+    "baslik": "KDV oranları",
+    "dayanak": "3065 sayılı KDV Kanunu md. 28 ve Cumhurbaşkanı Kararı (10.07.2023 itibarıyla genel oran %20, indirimli oranlar %1 ve %10)",
+    "kaynak": {
+      "ad": "Gelir İdaresi Başkanlığı",
+      "url": "https://www.gib.gov.tr"
+    },
+    "gecerlilik": "2023-07-10",
+    "oranlar": [
+      {
+        "oran": 1,
+        "etiket": "%1",
+        "ornek": "Temel gıda maddelerinin büyük bölümü (I sayılı liste)"
+      },
+      {
+        "oran": 10,
+        "etiket": "%10",
+        "ornek": "Yeme-içme, konaklama, bazı sağlık ve tekstil ürünleri (II sayılı liste)"
+      },
+      {
+        "oran": 20,
+        "etiket": "%20",
+        "ornek": "Listelerde yer almayan mal ve hizmetler (genel oran)"
+      }
+    ]
+  },
+  "gelirVergisiUcretDisi": {
+    "baslik": "Ücret dışı gelirler gelir vergisi tarifesi (2026)",
+    "dayanak": "Gelir Vergisi Genel Tebliği (Seri No: 332)",
+    "kaynak": {
+      "ad": "Gelir İdaresi Başkanlığı",
+      "url": "https://www.gib.gov.tr"
+    },
+    "gecerlilik": "2026-01-01",
+    "aciklama": "Kira, serbest meslek, ticari kazanç gibi ücret dışı gelirlerin yıllık beyanında uygulanır.",
+    "dilimler": [
+      {
+        "ustSinir": 190000,
+        "oran": 15
+      },
+      {
+        "ustSinir": 400000,
+        "oran": 20
+      },
+      {
+        "ustSinir": 1000000,
+        "oran": 27
+      },
+      {
+        "ustSinir": 5300000,
+        "oran": 35
+      },
+      {
+        "ustSinir": null,
+        "oran": 40
+      }
+    ]
+  },
+  "enflasyonYillik": {
+    "baslik": "Yıllık TÜFE değişimi (aralık / aralık)",
+    "kaynak": {
+      "ad": "TÜİK",
+      "url": "https://data.tuik.gov.tr"
+    },
+    "yillar": [
+      {
+        "yil": 2010,
+        "oran": 6.4
+      },
+      {
+        "yil": 2011,
+        "oran": 10.45
+      },
+      {
+        "yil": 2012,
+        "oran": 6.16
+      },
+      {
+        "yil": 2013,
+        "oran": 7.4
+      },
+      {
+        "yil": 2014,
+        "oran": 8.17
+      },
+      {
+        "yil": 2015,
+        "oran": 8.81
+      },
+      {
+        "yil": 2016,
+        "oran": 8.53
+      },
+      {
+        "yil": 2017,
+        "oran": 11.92
+      },
+      {
+        "yil": 2018,
+        "oran": 20.3
+      },
+      {
+        "yil": 2019,
+        "oran": 11.84
+      },
+      {
+        "yil": 2020,
+        "oran": 14.6
+      },
+      {
+        "yil": 2021,
+        "oran": 36.08
+      },
+      {
+        "yil": 2022,
+        "oran": 64.27
+      },
+      {
+        "yil": 2023,
+        "oran": 64.77
+      },
+      {
+        "yil": 2024,
+        "oran": 44.38
+      },
+      {
+        "yil": 2025,
+        "oran": 30.89
+      }
+    ],
+    "yilIci": {
+      "yil": 2026,
+      "sonAy": "2026-11",
+      "oran": 28.94,
+      "not": "Ocak–Kasım 2026, bir önceki yılın aralık ayına göre"
+    }
   }
 }

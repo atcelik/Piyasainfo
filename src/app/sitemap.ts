@@ -27,6 +27,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ["/araclar/kidem-tazminati-hesaplama", 0.8, "monthly"],
     ["/araclar/emekli-zammi-hesaplama", 0.9, "weekly"],
     ["/araclar/mevduat-hesaplama", 0.6, "monthly"],
+    ["/araclar/gelir-vergisi-hesaplama", 0.8, "monthly"],
+    ["/araclar/kdv-hesaplama", 0.8, "yearly"],
+    ["/araclar/enflasyon-hesaplama", 0.8, "monthly"],
+    ["/araclar/yuzde-hesaplama", 0.7, "yearly"],
     ["/araclar/doviz-cevirici", 0.7, "daily"],
     ["/araclar/altin-cevirici", 0.7, "daily"],
     ["/araclar/kripto-cevirici", 0.6, "daily"],
@@ -35,6 +39,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ["/iletisim", 0.3, "yearly"],
     ["/yasal-uyari", 0.2, "yearly"],
     ["/gizlilik", 0.2, "yearly"],
+    ["/cerez-politikasi", 0.2, "yearly"],
   ] as const;
 
   const entries: MetadataRoute.Sitemap = staticPaths.map(([p, priority, changeFrequency]) => ({

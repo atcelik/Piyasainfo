@@ -44,6 +44,9 @@ export const RATES = data as unknown as {
   ihbarSureleri: { baslik: string; dayanak: string; kaynak: Source; kademeler: IhbarKademe[] };
   enflasyon: { baslik: string; kaynak: Source; aylar: { ay: string; oran: number | null }[] };
   emekliZammi: { baslik: string; dayanak: string; kaynak: Source; donem: string; aylar: string[]; kesinOran: number | null };
+  kdv: { baslik: string; dayanak: string; kaynak: Source; gecerlilik: string; oranlar: { oran: number; etiket: string; ornek: string }[] };
+  gelirVergisiUcretDisi: { baslik: string; dayanak: string; kaynak: Source; gecerlilik: string; aciklama: string; dilimler: TaxBracket[] };
+  enflasyonYillik: { baslik: string; kaynak: Source; yillar: { yil: number; oran: number }[]; yilIci: { yil: number; sonAy: string; oran: number; not: string } };
 };
 
 export type EmekliDurum = {

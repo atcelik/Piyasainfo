@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { FOOTER_LINKS, SITE } from "@/lib/site";
 import { Container } from "./ui";
+import { ConsentLink } from "./ConsentBanner";
 
 export function Footer() {
   const year = new Date().getFullYear();
@@ -36,7 +37,7 @@ export function Footer() {
             arasında imzalanacak yatırım danışmanlığı sözleşmesi çerçevesinde sunulmaktadır. Fiyatlar gecikmeli olabilir;
             hesaplama sonuçları bilgilendirme amaçlıdır.
           </p>
-          <p className="mt-2">© {year} {SITE.name}. Tüm hakları saklıdır.</p>
+          <p className="mt-2">© {year} {SITE.name}. Tüm hakları saklıdır. · <ConsentLink className="underline-offset-2 hover:text-white hover:underline" /></p>
         </Container>
       </div>
     </footer>

@@ -85,3 +85,44 @@ test("emekli zammı: temmuz–kasım 2026 birikimli farkı %9,49", async () => {
   assert.deepEqual(zamliAylik(20000, 10), { yeni: 22000, artis: 2000 });
   assert.equal(R.kira.aylar.find((a: any) => a.ay === "2026-12").oran, 31.13);
 });
+
+test("KDV: hariçten dahile ve dahilden hariçe", async () => {
+  const { kdvHesapla } = await import("../src/lib/calc.ts");
+  assert.deepEqual(kdvHesapla(1000, 20, "haric"), { haric: 1000, kdv: 200, dahil: 1200 });
+  assert.deepEqual(kdvHesapla(1200, 20, "dahil"), { haric: 1000, kdv: 200, dahil: 1200 });
+  assert.deepEqual(kdvHesapla(110, 10, "dahil"), { haric: 100, kdv: 10, dahil: 110 });
+  assert.equal(kdvHesapla(-1, 20, "haric"), null);
+});
+
+test("enflasyon: yıllık oranlar zincirlenir", async () => {
+  const { enflasyonKarsiligi } = await import("../src/lib/calc.ts");
+  const R = (await import("../content/resmi-oranlar.json", { with: { type: "json" } })).default as any;
+  const y = R.enflasyonYillik;
+  // 2025 başındaki 1.000 TL → 2025 sonu: 1.308,90
+  const r1 = enflasyonKarsiligi(1000, 2025, y.yillar)!;
+  assert.equal(r1.bugun, 1308.9);
+  // 2024 ve 2025: 1,4438 × 1,3089
+  const r2 = enflasyonKarsiligi(1000, 2024, y.yillar)!;
+  assert.equal(r2.bugun, Math.round(1000 * 1.4438 * 1.3089 * 100) / 100);
+  // yıl içi oran eklenir
+  const r3 = enflasyonKarsiligi(1000, 2026, y.yillar, y.yilIci)!;
+  assert.equal(r3.bugun, 1289.4);
+});
+
+test("yüzde hesaplama modları", async () => {
+  const { yuzdeHesapla } = await import("../src/lib/calc.ts");
+  assert.equal(yuzdeHesapla("yuzdesi", 250, 20), 50);
+  assert.equal(yuzdeHesapla("kacYuzde", 50, 200), 25);
+  assert.equal(yuzdeHesapla("degisim", 80, 100), 25);
+  assert.ok(Math.abs(yuzdeHesapla("artir", 100, 15)! - 115) < 1e-9);
+  assert.ok(Math.abs(yuzdeHesapla("azalt", 100, 15)! - 85) < 1e-9);
+  assert.equal(yuzdeHesapla("kacYuzde", 1, 0), null);
+});
+
+test("gelir vergisi: ücret dışı tarife sabit tutarları", async () => {
+  const { gelirVergisi } = await import("../src/lib/payroll.ts");
+  const R = (await import("../content/resmi-oranlar.json", { with: { type: "json" } })).default as any;
+  const d = R.gelirVergisiUcretDisi.dilimler;
+  assert.ok(Math.abs(gelirVergisi(1000000, d) - 232500) < 0.01);
+  assert.ok(Math.abs(gelirVergisi(5300000, d) - 1737500) < 0.01);
+});

@@ -21,12 +21,22 @@ export default function Page() {
           <h2>Toplanan veriler</h2>
           <ul>
             <li><strong>İletişim formu:</strong> Adınız, e-posta adresiniz ve mesajınız, yalnızca talebinizi yanıtlamak için kullanılır.</li>
+            <li><strong>E-posta bülteni:</strong> Abone olursanız e-posta adresiniz yalnızca bülten göndermek için kullanılır; her bültendeki bağlantıyla aboneliğinizi sonlandırabilirsiniz.</li>
             <li><strong>Teknik veriler:</strong> Sunucu kayıtlarında IP adresi, tarayıcı türü ve ziyaret zamanı güvenlik amacıyla sınırlı süre saklanabilir.</li>
           </ul>
-          <h2>Tarayıcı depolama alanı</h2>
+          <h2>Çerezler ve reklamlar</h2>
           <p>
-            Tema tercihiniz (açık/koyu) tarayıcınızın yerel depolama alanında saklanır. Bu bilgi sunucumuza gönderilmez.
-            Siteye analiz veya reklam hizmeti eklenmesi halinde bu bölüm güncellenecek ve gerekli izinler alınacaktır.
+            Tema ve çerez tercihiniz tarayıcınızın yerel depolama alanında saklanır ve sunucumuza gönderilmez. Sitede Google
+            AdSense reklamları gösterilir. Google ve iş ortakları, bu siteye ve diğer sitelere yaptığınız ziyaretlere dayalı
+            reklam sunmak için çerez kullanabilir. Kişiselleştirilmiş reklamlar yalnızca izin vermeniz halinde gösterilir;
+            izin vermezseniz kişiselleştirilmemiş reklamlar gösterilir.
+          </p>
+          <p>
+            Ayrıntılar ve tercihlerinizi değiştirme yolu için <a href="/cerez-politikasi">Çerez Politikası</a> sayfasına bakın.
+            Google&apos;ın reklam verilerini nasıl kullandığını{" "}
+            <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">Google İş Ortağı Siteleri</a> sayfasından,
+            kişiselleştirilmiş reklam ayarlarınızı <a href="https://adssettings.google.com" rel="noopener">Google Reklam Ayarları</a>{" "}
+            sayfasından yönetebilirsiniz.
           </p>
           <h2>Haklarınız</h2>
           <p>

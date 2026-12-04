@@ -181,3 +181,54 @@ export function zamliAylik(aylik: number, oranPct: number): { yeni: number; arti
   const artis = Math.round(aylik * oranPct) / 100;
   return { yeni: Math.round((aylik + artis) * 100) / 100, artis };
 }
+
+// ---------------------------------------------------------------- KDV
+
+export type KdvSonuc = { haric: number; kdv: number; dahil: number };
+
+/** tutar KDV hariçse "haric", KDV dahilse "dahil" */
+export function kdvHesapla(tutar: number, oranPct: number, mod: "haric" | "dahil"): KdvSonuc | null {
+  if (!Number.isFinite(tutar) || tutar < 0 || !Number.isFinite(oranPct) || oranPct < 0) return null;
+  const r = oranPct / 100;
+  const r2 = (n: number) => Math.round(n * 100) / 100;
+  if (mod === "haric") return { haric: r2(tutar), kdv: r2(tutar * r), dahil: r2(tutar * (1 + r)) };
+  const haric = tutar / (1 + r);
+  return { haric: r2(haric), kdv: r2(tutar - haric), dahil: r2(tutar) };
+}
+
+// ---------------------------------------------------------------- Enflasyon
+
+export type YillikOran = { yil: number; oran: number };
+
+/**
+ * Başlangıç yılının başındaki (önceki yıl aralık fiyatlarıyla) tutarın bugünkü karşılığı.
+ * Aralık/aralık yıllık oranlar ve varsa içinde bulunulan yılın birikimli oranı zincirlenir.
+ */
+export function enflasyonKarsiligi(tutar: number, baslangicYili: number, yillar: YillikOran[], yilIci?: { yil: number; oran: number }): { bugun: number; toplamPct: number; carpan: number } | null {
+  if (!Number.isFinite(tutar) || tutar <= 0) return null;
+  const secilen = yillar.filter((y) => y.yil >= baslangicYili).map((y) => y.oran);
+  if (yilIci && yilIci.yil >= baslangicYili) secilen.push(yilIci.oran);
+  if (!secilen.length) return null;
+  const carpan = secilen.reduce((x, o) => x * (1 + o / 100), 1);
+  return { bugun: Math.round(tutar * carpan * 100) / 100, toplamPct: (carpan - 1) * 100, carpan };
+}
+
+// ---------------------------------------------------------------- Yüzde
+
+export type YuzdeMod = "yuzdesi" | "kacYuzde" | "degisim" | "artir" | "azalt";
+
+export function yuzdeHesapla(mod: YuzdeMod, a: number, b: number): number | null {
+  if (!Number.isFinite(a) || !Number.isFinite(b)) return null;
+  switch (mod) {
+    case "yuzdesi": // a'nın %b'si
+      return (a * b) / 100;
+    case "kacYuzde": // a, b'nin yüzde kaçı
+      return b === 0 ? null : (a / b) * 100;
+    case "degisim": // a'dan b'ye yüzde değişim
+      return a === 0 ? null : ((b - a) / a) * 100;
+    case "artir": // a'yı %b artır
+      return a * (1 + b / 100);
+    case "azalt": // a'yı %b azalt
+      return a * (1 - b / 100);
+  }
+}

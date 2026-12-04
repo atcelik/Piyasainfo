@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { authorByName } from "@/lib/authors";
+import { AdSlot } from "./Ads";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { COLLECTIONS, facetLabel, getPost, getPosts, getRelated, paginate, renderMarkdown, type CollectionKey, type Post } from "@/lib/content";
@@ -210,6 +211,7 @@ export function PostPage({ collection, slug }: { collection: CollectionKey; slug
             </div>
           </header>
           <div className="prose-content mt-6" dangerouslySetInnerHTML={{ __html: html }} />
+          <AdSlot placement="icerik" />
           {post.tags.length > 0 && (
             <div className="mt-8 flex flex-wrap gap-2">
               {post.tags.map((t) => (

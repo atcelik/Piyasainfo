@@ -19,6 +19,10 @@ export const TOOLS: NavItem[] = [
   { label: "Maaş hesaplama", href: "/araclar/maas-hesaplama", description: "Brütten nete, netten brüte bordro" },
   { label: "Kıdem ve ihbar tazminatı", href: "/araclar/kidem-tazminati-hesaplama", description: "2026 tavanıyla net tazminat" },
   { label: "Emekli zammı hesaplama", href: "/araclar/emekli-zammi-hesaplama", description: "SSK ve Bağ-Kur ocak zammı" },
+  { label: "Gelir vergisi hesaplama", href: "/araclar/gelir-vergisi-hesaplama", description: "2026 dilimleriyle yıllık vergi" },
+  { label: "KDV hesaplama", href: "/araclar/kdv-hesaplama", description: "KDV dahil ve hariç tutar" },
+  { label: "Enflasyon hesaplama", href: "/araclar/enflasyon-hesaplama", description: "Geçmişteki tutarın bugünkü karşılığı" },
+  { label: "Yüzde hesaplama", href: "/araclar/yuzde-hesaplama", description: "Yüzde, artış, indirim" },
   { label: "Mevduat getirisi", href: "/araclar/mevduat-hesaplama", description: "Stopaj sonrası net getiri" },
   { label: "Döviz çevirici", href: "/araclar/doviz-cevirici", description: "Güncel kurlarla" },
   { label: "Altın çevirici", href: "/araclar/altin-cevirici", description: "Gram, çeyrek, tam, cumhuriyet" },
@@ -120,6 +124,7 @@ export const FOOTER_LINKS: { title: string; links: NavItem[] }[] = [
       { label: "İletişim", href: "/iletisim" },
       { label: "Yasal uyarı", href: "/yasal-uyari" },
       { label: "Gizlilik politikası", href: "/gizlilik" },
+      { label: "Çerez politikası", href: "/cerez-politikasi" },
     ],
   },
 ];

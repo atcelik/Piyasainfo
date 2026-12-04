@@ -9,6 +9,9 @@ import { TickerBar } from "@/components/TickerBar";
 import { themeInitScript } from "@/components/ThemeToggle";
 import { getQuotes, isDemo } from "@/lib/market/service";
 import { TICKER_IDS } from "@/lib/market/instruments";
+import { AdSenseScript } from "@/components/Ads";
+import { ConsentBanner } from "@/components/ConsentBanner";
+import { ADSENSE_CLIENT } from "@/lib/ads";
 
 const manrope = Manrope({ subsets: ["latin", "latin-ext"], variable: "--font-manrope", display: "swap" });
 const mono = JetBrains_Mono({ subsets: ["latin", "latin-ext"], variable: "--font-mono-face", display: "swap" });
@@ -29,8 +32,10 @@ export const metadata: Metadata = {
     url: SITE.url,
     title: `${SITE.name} | Döviz, Altın, Resmi Oranlar ve Finans Haberleri`,
     description: SITE.description,
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: `${SITE.name}: ${SITE.tagline}` }],
   },
-  twitter: { card: "summary_large_image" },
+  twitter: { card: "summary_large_image", images: ["/og.png"] },
+  other: ADSENSE_CLIENT ? { "google-adsense-account": ADSENSE_CLIENT } : undefined,
   alternates: { canonical: "/", types: { "application/rss+xml": "/rss.xml" } },
   robots: { index: true, follow: true },
 };
@@ -64,6 +69,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         )}
         <main id="icerik">{children}</main>
         <Footer />
+        <ConsentBanner />
+        <AdSenseScript />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
