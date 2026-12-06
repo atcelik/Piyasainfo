@@ -139,4 +139,5 @@ Yazar profilleri `content/yazarlar/` altındadır. `_ornek-yazar.md` şablonunu 
 
 - [deploy/KURULUM.md](deploy/KURULUM.md): Oracle Cloud + Cloudflare kurulumu, otomatik yayına alma, yedekleme
 - [docs/TASIMA.md](docs/TASIMA.md): WordPress yazılarının taşınması ve yönlendirmeler
+- [docs/PROJE-OZETI.md](docs/PROJE-OZETI.md): Projenin genel özeti
 - [docs/ORAN-GUNCELLEME.md](docs/ORAN-GUNCELLEME.md): Resmi oranların güncelleme takvimi
